@@ -32,15 +32,12 @@
       gap: 10px;
       margin-bottom: 18px;
       flex-wrap: wrap;
-      position: relative;
-      z-index: 10;
     }
     .brand {
       color: #ffffff;
       text-decoration: none;
       font-size: 16px;
       font-weight: 700;
-      cursor: pointer;
     }
     nav {
       display: flex;
@@ -52,12 +49,10 @@
       text-decoration: none;
       font-size: 13px;
       font-weight: 600;
-      cursor: pointer;
-      touch-action: manipulation;
     }
     nav a:hover { color: #60a5fa; }
 
-    /* হিরো কার্ড */
+    /* হিরো কার্ড (আগের মতো পরিচ্ছন্ন) */
     .hero {
       background: linear-gradient(135deg, #0b1d48 0%, #164ec9 65%, #1d63ed 100%);
       color: #ffffff;
@@ -66,17 +61,6 @@
       text-align: center;
       margin-bottom: 28px;
       box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
-    }
-    .location-pill {
-      display: inline-block;
-      background-color: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
     }
     .hero h1 {
       margin: 0 0 14px;
@@ -107,7 +91,6 @@
       font-weight: 700;
       border: none;
       cursor: pointer;
-      touch-action: manipulation;
     }
     .btn-green:hover { background-color: #13854d; }
     .btn-outline {
@@ -120,12 +103,10 @@
       font-size: 15px;
       font-weight: 600;
       border: 1px solid rgba(255, 255, 255, 0.35);
-      cursor: pointer;
-      touch-action: manipulation;
     }
     .btn-outline:hover { background-color: rgba(255, 255, 255, 0.16); }
 
-    /* সেকশন শিরোনাম ও ফিচার কার্ড */
+    /* সেকশন শিরোনাম ও কার্ডসমূহ */
     .section-title {
       margin: 0 0 18px;
       text-align: center;
@@ -216,8 +197,6 @@
       font-size: 14px;
       font-weight: 700;
       color: #169c5b;
-      cursor: pointer;
-      touch-action: manipulation;
     }
     .portfolio-link:hover { text-decoration: underline; }
 
@@ -236,16 +215,7 @@
       font-weight: 800;
       color: #0f172a;
     }
-    .contact-header p { margin: 0 0 8px; font-size: 15px; color: #475569; }
-    .contact-location {
-      display: inline-block;
-      font-size: 13px;
-      font-weight: 700;
-      color: #1d63ed;
-      background-color: #eff6ff;
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
+    .contact-header p { margin: 0; font-size: 15px; color: #475569; }
     .phone-box {
       background-color: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -277,8 +247,6 @@
       color: #0f172a;
       font-size: 14px;
       font-weight: 700;
-      cursor: pointer;
-      touch-action: manipulation;
     }
     .phone-item:hover {
       border-color: #1d63ed;
@@ -319,7 +287,6 @@
       font-size: 16px;
       font-weight: 700;
       cursor: pointer;
-      touch-action: manipulation;
     }
     #submitBtn:hover { background-color: #13854d; }
     #submitBtn:disabled { opacity: 0.65; cursor: not-allowed; }
@@ -330,7 +297,7 @@
       text-align: center;
     }
 
-    /* সোশ্যাল লিংক ও ফুটার */
+    /* সোশ্যাল লিংক ও ফুটার (নিচে লোকেশনসহ) */
     .social-box {
       background-color: #ffffff;
       border-radius: 14px;
@@ -361,19 +328,26 @@
       padding: 8px 14px;
       border-radius: 8px;
       border: 1px solid #e2e8f0;
-      cursor: pointer;
-      touch-action: manipulation;
     }
     .social-btn:hover {
       background-color: #0b192c;
       color: #ffffff;
       border-color: #0b192c;
     }
+    .location-note {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 13px;
+      font-weight: 600;
+      color: #475569;
+    }
     footer {
       text-align: center;
       font-size: 13px;
       color: #64748b;
       padding: 4px 0 16px;
+      line-height: 1.7;
     }
     footer a {
       color: #1d63ed;
@@ -387,7 +361,7 @@
   <div class="container">
     <!-- হেডার -->
     <header>
-      <a href="https://shamsulhudakhan1982.github.io/mylanding-page/" class="brand">মোঃ শামসুল হুদা খান</a>
+      <a href="#top" class="brand">মোঃ শামসুল হুদা খান</a>
       <nav>
         <a href="#services">সেবাসমূহ</a>
         <a href="#features">ফিচার</a>
@@ -397,10 +371,9 @@
     </header>
 
     <!-- বডি -->
-    <main>
+    <main id="top">
       <!-- হিরো সেকশন -->
       <section class="hero">
-        <span class="location-pill">📍 যশোর, বাংলাদেশ (Asia/Dhaka)</span>
         <h1>স্বাগতম! আপনার ডিজিটাল সমাধান এখন হাতের মুঠোয়</h1>
         <p>আধুনিক ও রেসপন্সিভ ওয়েব পেজের মাধ্যমে দ্রুত তথ্য উপস্থাপন এবং সরাসরি যোগাযোগের সহজ ব্যবস্থা।</p>
         <div class="hero-actions">
@@ -479,7 +452,6 @@
         <div class="contact-header">
           <h2>যোগাযোগ করুন</h2>
           <p>যেকোনো প্রশ্ন, মতামত বা কাজের প্রয়োজনে সরাসরি কল বা নিচের ফর্মটি পূরণ করুন।</p>
-          <span class="contact-location">অবস্থান: যশোর, বাংলাদেশ</span>
         </div>
 
         <div class="phone-box" aria-label="মোবাইল নম্বরসমূহ">
@@ -520,7 +492,7 @@
         </form>
       </section>
 
-      <!-- সোশ্যাল লিংক -->
+      <!-- সোশ্যাল লিংক ও নিচে লোকেশন -->
       <section class="social-box" aria-label="সোশ্যাল লিংক">
         <h3>সোশ্যাল মিডিয়ায় যুক্ত হোন</h3>
         <div class="social-links">
@@ -529,31 +501,20 @@
           <a href="https://t.me/tusharboy25" target="_blank" rel="noopener noreferrer" class="social-btn">Telegram</a>
           <a href="https://github.com/shamsulhudakhan1982" target="_blank" rel="noopener noreferrer" class="social-btn">GitHub</a>
         </div>
+        <div class="location-note">📍 যশোর, বাংলাদেশ (Asia/Dhaka)</div>
       </section>
     </main>
 
     <!-- ফুটার -->
     <footer>
-      © ২০২৬ <a href="https://shamsulhudakhan1982.github.io/mylanding-page/" target="_blank" rel="noopener noreferrer">মোঃ শামসুল হুদা খান</a> — যশোর, বাংলাদেশ। সর্বস্বত্ব সংরক্ষিত।
+      © ২০২৬ <a href="https://shamsulhudakhan1982.github.io/mylanding-page/" target="_blank" rel="noopener noreferrer">মোঃ শামসুল হুদা খান</a> — যশোর, বাংলাদেশ।<br>
+      সর্বস্বত্ব সংরক্ষিত।
     </footer>
   </div>
 
   <script>
     document.addEventListener("DOMContentLoaded", function () {
-      // অ্যাঙ্কর লিংকগুলোতে নির্ভরযোগ্য স্মুথ স্ক্রল
-      document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
-        anchor.addEventListener("click", function (e) {
-          const targetId = this.getAttribute("href");
-          if (!targetId || targetId === "#") return;
-          const targetEl = document.querySelector(targetId);
-          if (targetEl) {
-            e.preventDefault();
-            targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
-        });
-      });
-
-      const form = document.getElementById("contactForm") || document.querySelector("form");
+      const form = document.getElementById("contactForm");
       const timeInput = document.getElementById("submission_time_bd");
       const statusEl = document.getElementById("statusEl");
       const submitBtn = document.getElementById("submitBtn");
@@ -588,7 +549,7 @@
 
         try {
           const response = await fetch(form.action, {
-            method: form.method || "POST",
+            method: "POST",
             body: new FormData(form),
             headers: { Accept: "application/json" }
           });
