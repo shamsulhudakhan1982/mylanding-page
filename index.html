@@ -52,15 +52,26 @@
     }
     nav a:hover { color: #60a5fa; }
 
-    /* হিরো কার্ড */
+    /* হিরো কার্ড ও প্রোফাইল ছবি */
     .hero {
       background: linear-gradient(135deg, #0b1d48 0%, #164ec9 65%, #1d63ed 100%);
       color: #ffffff;
       border-radius: 16px;
-      padding: 36px 24px;
+      padding: 32px 24px;
       text-align: center;
       margin-bottom: 28px;
       box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+    }
+    .profile-photo {
+      width: 116px;
+      height: 116px;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.25);
+      margin: 0 auto 16px;
+      display: block;
     }
     .hero h1 {
       margin: 0 0 14px;
@@ -374,6 +385,7 @@
     <main id="top">
       <!-- হিরো সেকশন -->
       <section class="hero">
+        <img src="7925_2.jpg" alt="মোঃ শামসুল হুদা খান" class="profile-photo">
         <h1>স্বাগতম! আপনার ডিজিটাল সমাধান এখন হাতের মুঠোয়</h1>
         <p>আধুনিক ও রেসপন্সিভ ওয়েব পেজের মাধ্যমে দ্রুত তথ্য উপস্থাপন এবং সরাসরি যোগাযোগের সহজ ব্যবস্থা।</p>
         <div class="hero-actions">
@@ -454,4 +466,134 @@
           <p>যেকোনো প্রশ্ন, মতামত বা কাজের প্রয়োজনে সরাসরি কল বা নিচের ফর্মটি পূরণ করুন।</p>
         </div>
 
-        <div class="phone-box"
+        <div class="phone-box" aria-label="মোবাইল নম্বরসমূহ">
+          <div class="phone-box-title">সরাসরি মোবাইল যোগাযোগ</div>
+          <div class="phone-list">
+            <a href="tel:01747793102" class="phone-item">
+              <span>০১৭৪৭৭৯৩১০২</span>
+              <span class="phone-tag">কল করুন</span>
+            </a>
+            <a href="tel:01907095903" class="phone-item">
+              <span>০১৯০৭০৯৫৯০৩</span>
+              <span class="phone-tag">কল / WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <form id="contactForm" action="https://formspree.io/f/xqpbplrl" method="POST">
+          <div class="form-group">
+            <label for="name">আপনার নাম</label>
+            <input type="text" id="name" name="name" placeholder="আপনার নাম লিখুন" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">আপনার ইমেইল</label>
+            <input type="email" id="email" name="email" placeholder="example@mail.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="message">বার্তা</label>
+            <textarea id="message" name="message" placeholder="আপনার বার্তা লিখুন..." required></textarea>
+          </div>
+
+          <!-- বাংলাদেশ সময় (Asia/Dhaka) পাঠানোর হিডেন ফিল্ড -->
+          <input type="hidden" name="submission_time_bd" id="submission_time_bd">
+
+          <button type="submit" id="submitBtn">বার্তা পাঠান</button>
+          <p id="statusEl" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- সোশ্যাল লিংক ও নিচে লোকেশন -->
+      <section class="social-box" aria-label="সোশ্যাল লিংক">
+        <h3>সোশ্যাল মিডিয়ায় যুক্ত হোন</h3>
+        <div class="social-links">
+          <a href="https://shamsulhudakhan1982.github.io/mylanding-page/" target="_blank" rel="noopener noreferrer" class="social-btn">Website</a>
+          <a href="https://wa.me/8801907095903" target="_blank" rel="noopener noreferrer" class="social-btn">WhatsApp</a>
+          <a href="https://t.me/tusharboy25" target="_blank" rel="noopener noreferrer" class="social-btn">Telegram</a>
+          <a href="https://github.com/shamsulhudakhan1982" target="_blank" rel="noopener noreferrer" class="social-btn">GitHub</a>
+        </div>
+        <div class="location-note">📍 যশোর, বাংলাদেশ (Asia/Dhaka)</div>
+      </section>
+    </main>
+
+    <!-- ফুটার -->
+    <footer>
+      © ২০২৬ <a href="https://shamsulhudakhan1982.github.io/mylanding-page/" target="_blank" rel="noopener noreferrer">মোঃ শামসুল হুদা খান</a> — যশোর, বাংলাদেশ।<br>
+      সর্বস্বত্ব সংরক্ষিত।
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const form = document.getElementById("contactForm");
+      const timeInput = document.getElementById("submission_time_bd");
+      const statusEl = document.getElementById("statusEl");
+      const submitBtn = document.getElementById("submitBtn");
+
+      if (!form) return;
+
+      function setBdTimestamp() {
+        if (!timeInput) return;
+        const now = new Date();
+        timeInput.value = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Dhaka",
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true
+        }).format(now);
+      }
+
+      setBdTimestamp();
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        setBdTimestamp();
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "পাঠানো হচ্ছে...";
+        }
+
+        try {
+          const response = await fetch(form.action, {
+            method: "POST",
+            body: new FormData(form),
+            headers: { Accept: "application/json" }
+          });
+
+          const data = await response.json().catch(() => ({}));
+
+          if (response.ok) {
+            if (statusEl) {
+              statusEl.style.color = "#059669";
+              statusEl.textContent = "ধন্যবাদ! আপনার বার্তাটি সফলভাবে পাঠানো হয়েছে।";
+            }
+            form.reset();
+            setBdTimestamp();
+          } else {
+            if (statusEl) {
+              statusEl.style.color = "#dc2626";
+              statusEl.textContent = data.error || "বার্তা পাঠানো যায়নি, আবার চেষ্টা করুন।";
+            }
+          }
+        } catch (err) {
+          if (statusEl) {
+            statusEl.style.color = "#dc2626";
+            statusEl.textContent = "নেটওয়ার্ক সমস্যা হয়েছে। ইন্টারনেট সংযোগ যাচাই করুন।";
+          }
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "বার্তা পাঠান";
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
