@@ -224,19 +224,28 @@
 
     form.addEventListener("submit", async function (e) {
       e.preventDefault();
+      statusEl.style.color = "#1e293b";
       statusEl.textContent = "পাঠানো হচ্ছে...";
 
-      const response = await fetch(form.action, {
-        method: form.method,
-        body: new FormData(form),
-        headers: { Accept: "application/json" }
-      });
+      try {
+        const response = await fetch(form.action, {
+          method: form.method,
+          body: new FormData(form),
+          headers: { Accept: "application/json" }
+        });
 
-      if (response.ok) {
-        statusEl.textContent = "ধন্যবাদ! আপনার বার্তাটি সফলভাবে পাঠানো হয়েছে।";
-        form.reset();
-      } else {
-        statusEl.textContent = "দুঃখিত, বার্তা পাঠানো যায়নি। আবার চেষ্টা করুন।";
+        if (response.ok) {
+          statusEl.style.color = "#059669";
+          statusEl.textContent = "ধন্যবাদ! আপনার বার্তাটি সফলভাবে পাঠানো হয়েছে।";
+          form.reset();
+        } else {
+          const data = await response.json().catch(() => ({}));
+          statusEl.style.color = "#dc2626";
+          statusEl.textContent = data.error || "দুঃখিত, বার্তা পাঠানো যায়নি। আবার চেষ্টা করুন।";
+        }
+      } catch (err) {
+        statusEl.style.color = "#dc2626";
+        statusEl.textContent = "নেটওয়ার্ক বা লিংকে সমস্যা হয়েছে। আবার চেষ্টা করুন।";
       }
     });
   </script>
