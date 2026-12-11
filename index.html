@@ -3,162 +3,256 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>আমার ল্যান্ডিং পেজ</title>
+  <title>আমার প্রজেক্ট</title>
   <style>
     * {
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #f8fafc;
+      background-color: #f4f6f9;
       color: #0f172a;
       line-height: 1.6;
     }
 
-    /* হেডার সেকশন */
-    header {
-      background-color: #0f172a;
-      color: #ffffff;
-      padding: 16px 20px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 16px 16px 36px;
     }
 
-    .nav-container {
-      max-width: 960px;
-      margin: 0 auto;
+    /* টপ হেডার বার */
+    header {
+      background-color: #0b192c;
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 14px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
     .brand {
+      color: #ffffff;
+      text-decoration: none;
       font-size: 18px;
       font-weight: 700;
-      text-decoration: none;
-      color: #ffffff;
     }
 
     nav {
       display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
+      gap: 16px;
     }
 
     nav a {
       color: #e2e8f0;
       text-decoration: none;
       font-size: 14px;
+      font-weight: 500;
     }
 
     nav a:hover {
-      color: #38bdf8;
+      color: #60a5fa;
     }
 
-    /* মূল বডি কন্টেইনার */
-    main {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 36px 20px 56px;
-    }
-
+    /* হিরো কার্ড */
     .hero {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 32px 24px;
-      margin-bottom: 32px;
+      background: linear-gradient(135deg, #0b1d48 0%, #164ec9 65%, #1d63ed 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 36px 24px;
       text-align: center;
+      margin-bottom: 28px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
     }
 
     .hero h1 {
-      margin: 0 0 10px;
-      font-size: 28px;
+      margin: 0 0 14px;
+      font-size: 30px;
+      line-height: 1.28;
+      font-weight: 800;
     }
 
     .hero p {
-      margin: 0 auto 20px;
-      max-width: 620px;
-      color: #475569;
-    }
-
-    .btn-primary {
-      display: inline-block;
-      background-color: #0284c7;
-      color: #ffffff;
-      text-decoration: none;
-      padding: 10px 20px;
-      border-radius: 8px;
-      font-weight: 600;
+      margin: 0 auto 24px;
+      max-width: 420px;
       font-size: 15px;
+      color: #e2e8f0;
     }
 
-    .section-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 28px 24px;
-      margin-bottom: 32px;
-    }
-
-    .section-card h2 {
-      margin: 0 0 12px;
-      font-size: 22px;
-    }
-
-    .section-card p.lead {
-      margin: 0 0 20px;
-      color: #475569;
-    }
-
-    /* কন্ট্যাক্ট ফর্ম */
-    #contactForm {
-      max-width: 540px;
+    .hero-actions {
       display: flex;
       flex-direction: column;
+      align-items: center;
       gap: 12px;
+    }
+
+    .btn-green {
+      display: inline-block;
+      background-color: #169c5b;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-green:hover {
+      background-color: #13854d;
+    }
+
+    .btn-outline {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 11px 24px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-outline:hover {
+      background-color: rgba(255, 255, 255, 0.16);
+    }
+
+    /* সেকশন শিরোনাম ও ফিচার কার্ড */
+    .section-title {
+      margin: 0 0 18px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .features {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .feature-card {
+      background-color: #ffffff;
+      border-radius: 12px;
+      border-left: 4px solid #1d63ed;
+      padding: 20px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    .feature-card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .feature-card p {
+      margin: 0;
+      font-size: 15px;
+      color: #475569;
+    }
+
+    /* যোগাযোগ ফর্ম কার্ড */
+    .contact-card {
+      background-color: #ffffff;
+      border-radius: 16px;
+      padding: 28px 20px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      margin-bottom: 24px;
+    }
+
+    .contact-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .contact-header h2 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .contact-header p {
+      margin: 0;
+      font-size: 15px;
+      color: #475569;
+    }
+
+    #contactForm {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
     }
 
     #contactForm input,
     #contactForm textarea {
       width: 100%;
-      padding: 11px 13px;
+      padding: 12px 14px;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
       font-size: 15px;
       font-family: inherit;
+      color: #0f172a;
       background-color: #ffffff;
+    }
+
+    #contactForm input::placeholder,
+    #contactForm textarea::placeholder {
+      color: #94a3b8;
     }
 
     #contactForm input:focus,
     #contactForm textarea:focus {
       outline: none;
-      border-color: #0284c7;
+      border-color: #1d63ed;
     }
 
     #contactForm textarea {
-      min-height: 115px;
+      min-height: 120px;
       resize: vertical;
     }
 
     #submitBtn {
-      padding: 12px 18px;
+      margin-top: 6px;
+      width: 100%;
+      padding: 13px 18px;
       border: none;
       border-radius: 8px;
-      background-color: #0f172a;
+      background-color: #169c5b;
       color: #ffffff;
-      font-size: 15px;
-      font-weight: 600;
+      font-size: 16px;
+      font-weight: 700;
       cursor: pointer;
     }
 
     #submitBtn:hover {
-      background-color: #1e293b;
+      background-color: #13854d;
     }
 
     #submitBtn:disabled {
@@ -170,136 +264,79 @@
       margin: 4px 0 0;
       font-size: 14px;
       font-weight: 600;
+      text-align: center;
     }
 
     footer {
       text-align: center;
-      padding: 20px;
-      color: #64748b;
       font-size: 13px;
+      color: #64748b;
+      padding: 8px 0 16px;
     }
   </style>
 </head>
 <body>
 
-  <!-- হেডার -->
-  <header>
-    <div class="nav-container">
-      <a href="#" class="brand">আমার ব্র্যান্ড</a>
+  <div class="container">
+    <!-- হেডার -->
+    <header>
+      <a href="#" class="brand">আমার প্রজেক্ট</a>
       <nav>
-        <a href="#about">পরিচিতি</a>
+        <a href="#services">সেবাসমূহ</a>
         <a href="#contact">যোগাযোগ</a>
       </nav>
-    </div>
-  </header>
+    </header>
 
-  <!-- বডি -->
-  <main>
-    <section class="hero">
-      <h1>স্বাগতম আমার ল্যান্ডিং পেজে</h1>
-      <p>সহজ ও দ্রুত যোগাযোগের জন্য নিচের ফর্মটি ব্যবহার করুন। আপনার বার্তাটি আমাদের কাছে সরাসরি পৌঁছে যাবে।</p>
-      <a href="#contact" class="btn-primary">সরাসরি বার্তা পাঠান</a>
-    </section>
+    <!-- বডি -->
+    <main>
+      <!-- হিরো সেকশন -->
+      <section class="hero">
+        <h1>স্বাগতম! আপনার ডিজিটাল সমাধান এখন হাতের মুঠোয়</h1>
+        <p>আধুনিক ও রেসপন্সিভ ওয়েব পেজের মাধ্যমে দ্রুত তথ্য উপস্থাপন এবং সরাসরি যোগাযোগের সহজ ব্যবস্থা।</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-green">সরাসরি বার্তা পাঠান</a>
+          <a href="#services" class="btn-outline">সেবাসমূহ দেখুন</a>
+        </div>
+      </section>
 
-    <section id="about" class="section-card">
-      <h2>আমাদের সম্পর্কে</h2>
-      <p class="lead">এখানে আপনি আপনার সেবা, কাজ বা পেজের মূল তথ্য সহজেই যুক্ত করতে পারেন। প্রয়োজন অনুযায়ী লেখাগুলো বদলে নেবেন।</p>
-    </section>
+      <!-- মূল বৈশিষ্ট্য ও সেবা -->
+      <section id="services">
+        <h2 class="section-title">মূল বৈশিষ্ট্য ও সেবা</h2>
+        <div class="features">
+          <div class="feature-card">
+            <h3>দ্রুত ও নির্ভুল সমাধান</h3>
+            <p>সহজ ও কার্যকর উপায়ে দৈনন্দিন কাজের স্মার্ট ডিজিটাল সমাধান।</p>
+          </div>
 
-    <section id="contact" class="section-card">
-      <h2>যোগাযোগ করুন</h2>
-      <p class="lead">নাম, ইমেইল এবং আপনার বার্তা লিখে নিচে সাবমিট করুন।</p>
+          <div class="feature-card">
+            <h3>সব ডিভাইসে মানানসই</h3>
+            <p>মোবাইল, ট্যাবলেট ও কম্পিউটার—সব স্ক্রিনে পরিষ্কার ও সুন্দর লেআউট।</p>
+          </div>
 
-      <!-- কন্ট্যাক্ট ফর্ম -->
-      <form id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-        <input type="text" name="name" placeholder="আপনার নাম" required>
-        <input type="email" name="email" placeholder="আপনার ইমেইল" required>
-        <textarea name="message" placeholder="আপনার বার্তা" required></textarea>
+          <div class="feature-card">
+            <h3>সরাসরি ইমেইল বার্তা</h3>
+            <p>কোনো বাড়তি সার্ভার ঝামেলা ছাড়াই ফর্ম পূরণ করে সরাসরি বার্তা পাঠানোর সুবিধা।</p>
+          </div>
+        </div>
+      </section>
 
-        <!-- বাংলাদেশ সময় (Asia/Dhaka) পাঠানোর হিডেন ফিল্ড -->
-        <input type="hidden" name="submission_time_bd" id="submission_time_bd">
+      <!-- যোগাযোগ ফর্ম -->
+      <section id="contact" class="contact-card">
+        <div class="contact-header">
+          <h2>যোগাযোগ করুন</h2>
+          <p>যেকোনো প্রশ্ন, মতামত বা কাজের প্রয়োজনে নিচের ফর্মটি পূরণ করুন।</p>
+        </div>
 
-        <button type="submit" id="submitBtn">বার্তা পাঠান</button>
-        <p id="statusEl" aria-live="polite"></p>
-      </form>
-    </section>
-  </main>
+        <form id="contactForm" action="https://formspree.io/f/xqpbplrl" method="POST">
+          <div class="form-group">
+            <label for="name">আপনার নাম</label>
+            <input type="text" id="name" name="name" placeholder="আপনার নাম লিখুন" required>
+          </div>
 
-  <footer>
-    © ২০২৬ আমার ব্র্যান্ড। সর্বস্বত্ব সংরক্ষিত।
-  </footer>
+          <div class="form-group">
+            <label for="email">আপনার ইমেইল</label>
+            <input type="email" id="email" name="email" placeholder="example@mail.com" required>
+          </div>
 
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      const form = document.getElementById("contactForm") || document.querySelector("form");
-      const timeInput = document.getElementById("submission_time_bd");
-      const statusEl = document.getElementById("statusEl");
-      const submitBtn = document.getElementById("submitBtn");
-
-      if (!form) return;
-
-      function setBdTimestamp() {
-        if (!timeInput) return;
-        const now = new Date();
-        timeInput.value = new Intl.DateTimeFormat("en-GB", {
-          timeZone: "Asia/Dhaka",
-          day: "2-digit",
-          month: "short",
-          year: "numeric",
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-          hour12: true
-        }).format(now);
-      }
-
-      setBdTimestamp();
-
-      form.addEventListener("submit", async function (e) {
-        e.preventDefault();
-        setBdTimestamp();
-
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          submitBtn.textContent = "পাঠানো হচ্ছে...";
-        }
-
-        try {
-          const response = await fetch(form.action, {
-            method: form.method || "POST",
-            body: new FormData(form),
-            headers: { Accept: "application/json" }
-          });
-
-          const data = await response.json().catch(() => ({}));
-
-          if (response.ok) {
-            if (statusEl) {
-              statusEl.style.color = "#059669";
-              statusEl.textContent = "ধন্যবাদ! আপনার বার্তাটি সফলভাবে পাঠানো হয়েছে।";
-            }
-            form.reset();
-            setBdTimestamp();
-          } else {
-            if (statusEl) {
-              statusEl.style.color = "#dc2626";
-              statusEl.textContent = data.error || "বার্তা পাঠানো যায়নি, আবার চেষ্টা করুন।";
-            }
-          }
-        } catch (err) {
-          if (statusEl) {
-            statusEl.style.color = "#dc2626";
-            statusEl.textContent = "নেটওয়ার্ক সমস্যা হয়েছে। ইন্টারনেট সংযোগ যাচাই করুন।";
-          }
-        } finally {
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = "বার্তা পাঠান";
-          }
-        }
-      });
-    });
-  </script>
-
-</body>
-</html>
+          <div class="form-group">
+            <label for="message
