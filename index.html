@@ -115,6 +115,7 @@
       color: #0f172a;
     }
     .features,
+    .extra-features,
     .portfolio-list {
       display: flex;
       flex-direction: column;
@@ -137,6 +138,27 @@
     .feature-card p {
       margin: 0;
       font-size: 15px;
+      color: #475569;
+    }
+
+    /* আলাদা ফিচার সেকশন কার্ড */
+    .extra-card {
+      background-color: #ffffff;
+      border-radius: 14px;
+      padding: 18px 20px;
+      border: 1px solid #e2e8f0;
+      border-top: 4px solid #169c5b;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+    .extra-card h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .extra-card p {
+      margin: 0;
+      font-size: 14px;
       color: #475569;
     }
 
@@ -333,6 +355,7 @@
       <a href="https://shamsulhudakhan1982.github.io/mylanding-page/" class="brand">মোঃ শামসুল হুদা খান</a>
       <nav>
         <a href="#services">সেবাসমূহ</a>
+        <a href="#features">ফিচার</a>
         <a href="#portfolio">পোর্টফোলিও</a>
         <a href="#contact">যোগাযোগ</a>
       </nav>
@@ -365,6 +388,25 @@
           <div class="feature-card">
             <h3>সরাসরি ইমেইল বার্তা</h3>
             <p>কোনো বাড়তি সার্ভার ঝামেলা ছাড়াই ফর্ম পূরণ করে সরাসরি বার্তা পাঠানোর সুবিধা।</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ফিচার সেকশন -->
+      <section id="features">
+        <h2 class="section-title">ফিচার</h2>
+        <div class="extra-features">
+          <div class="extra-card">
+            <h3>তাৎক্ষণিক কল ও মেসেজ সুবিধা</h3>
+            <p>মোবাইল নম্বর, WhatsApp ও Telegram-এ সরাসরি যুক্ত হওয়ার সহজ অপশন।</p>
+          </div>
+          <div class="extra-card">
+            <h3>রিয়েল-টাইম সময় ট্র্যাকিং</h3>
+            <p>প্রতিটি ফর্ম সাবমিশনের সাথে বাংলাদেশ সময় (`Asia/Dhaka`) স্বয়ংক্রিয়ভাবে যুক্ত হয়।</p>
+          </div>
+          <div class="extra-card">
+            <h3>সহজ নেভিগেশন ও দ্রুত লোডিং</h3>
+            <p>হালকা কাঠামো ও স্মুথ স্ক্রলিংয়ের মাধ্যমে যেকোনো ইন্টারনেটে দ্রুত খোলার সুবিধা।</p>
           </div>
         </div>
       </section>
