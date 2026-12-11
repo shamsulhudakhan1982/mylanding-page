@@ -19,6 +19,8 @@
       margin: 0 auto;
       padding: 16px 16px 36px;
     }
+
+    /* টপ হেডার বার */
     header {
       background-color: #0b192c;
       color: #ffffff;
@@ -27,23 +29,30 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 18px;
+      flex-wrap: wrap;
     }
     .brand {
       color: #ffffff;
       text-decoration: none;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
     }
-    nav { display: flex; gap: 16px; }
+    nav {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
     nav a {
       color: #e2e8f0;
       text-decoration: none;
-      font-size: 14px;
-      font-weight: 500;
+      font-size: 13px;
+      font-weight: 600;
     }
     nav a:hover { color: #60a5fa; }
+
+    /* হিরো কার্ড */
     .hero {
       background: linear-gradient(135deg, #0b1d48 0%, #164ec9 65%, #1d63ed 100%);
       color: #ffffff;
@@ -55,7 +64,7 @@
     }
     .hero h1 {
       margin: 0 0 14px;
-      font-size: 30px;
+      font-size: 28px;
       line-height: 1.28;
       font-weight: 800;
     }
@@ -96,6 +105,8 @@
       border: 1px solid rgba(255, 255, 255, 0.35);
     }
     .btn-outline:hover { background-color: rgba(255, 255, 255, 0.16); }
+
+    /* সেকশন শিরোনাম ও ফিচার কার্ড */
     .section-title {
       margin: 0 0 18px;
       text-align: center;
@@ -103,7 +114,8 @@
       font-weight: 800;
       color: #0f172a;
     }
-    .features {
+    .features,
+    .portfolio-list {
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -127,6 +139,46 @@
       font-size: 15px;
       color: #475569;
     }
+
+    /* পোর্টফোলিও কার্ড */
+    .portfolio-card {
+      background-color: #ffffff;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      border: 1px solid #e2e8f0;
+    }
+    .portfolio-badge {
+      display: inline-block;
+      background-color: #eff6ff;
+      color: #1d63ed;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .portfolio-card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .portfolio-card p {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: #475569;
+    }
+    .portfolio-link {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      color: #169c5b;
+    }
+    .portfolio-link:hover { text-decoration: underline; }
+
+    /* যোগাযোগ ফর্ম কার্ড */
     .contact-card {
       background-color: #ffffff;
       border-radius: 16px;
@@ -181,34 +233,77 @@
       font-weight: 600;
       text-align: center;
     }
+
+    /* সোশ্যাল লিংক ও ফুটার */
+    .social-box {
+      background-color: #ffffff;
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+      margin-bottom: 18px;
+    }
+    .social-box h3 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .social-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .social-btn {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: #0f172a;
+      background-color: #f1f5f9;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+    }
+    .social-btn:hover {
+      background-color: #0b192c;
+      color: #ffffff;
+      border-color: #0b192c;
+    }
     footer {
       text-align: center;
       font-size: 13px;
       color: #64748b;
-      padding: 8px 0 16px;
+      padding: 4px 0 16px;
     }
   </style>
 </head>
 <body>
   <div class="container">
+    <!-- হেডার -->
     <header>
       <a href="#" class="brand">আমার প্রজেক্ট</a>
       <nav>
         <a href="#services">সেবাসমূহ</a>
+        <a href="#portfolio">পোর্টফোলিও</a>
         <a href="#contact">যোগাযোগ</a>
       </nav>
     </header>
 
+    <!-- বডি -->
     <main>
+      <!-- হিরো সেকশন -->
       <section class="hero">
         <h1>স্বাগতম! আপনার ডিজিটাল সমাধান এখন হাতের মুঠোয়</h1>
         <p>আধুনিক ও রেসপন্সিভ ওয়েব পেজের মাধ্যমে দ্রুত তথ্য উপস্থাপন এবং সরাসরি যোগাযোগের সহজ ব্যবস্থা।</p>
         <div class="hero-actions">
           <a href="#contact" class="btn-green">সরাসরি বার্তা পাঠান</a>
-          <a href="#services" class="btn-outline">সেবাসমূহ দেখুন</a>
+          <a href="#portfolio" class="btn-outline">পোর্টফোলিও দেখুন</a>
         </div>
       </section>
 
+      <!-- মূল বৈশিষ্ট্য ও সেবা -->
       <section id="services">
         <h2 class="section-title">মূল বৈশিষ্ট্য ও সেবা</h2>
         <div class="features">
@@ -227,6 +322,27 @@
         </div>
       </section>
 
+      <!-- পোর্টফোলিও কার্ড সেকশন -->
+      <section id="portfolio">
+        <h2 class="section-title">পোর্টফোলিও</h2>
+        <div class="portfolio-list">
+          <div class="portfolio-card">
+            <span class="portfolio-badge">ওয়েব প্রজেক্ট</span>
+            <h3>রেসপন্সিভ ল্যান্ডিং পেজ</h3>
+            <p>আধুনিক লেআউট ও দ্রুত লোডিং সুবিধাসহ কাস্টম ওয়েব পেজ ডিজাইন ও ডেভেলপমেন্ট।</p>
+            <a href="#contact" class="portfolio-link">এই কাজের বিষয়ে জানুন →</a>
+          </div>
+
+          <div class="portfolio-card">
+            <span class="portfolio-badge">অটোমেশন ও ফর্ম</span>
+            <h3>স্মার্ট কন্ট্যাক্ট ও নোটিফিকেশন সিস্টেম</h3>
+            <p>বাংলাদেশ সময়সহ ফর্ম সাবমিশন এবং একাধিক চ্যানেলে তাৎক্ষণিক বার্তা পাওয়ার ব্যবস্থা।</p>
+            <a href="#contact" class="portfolio-link">বিস্তারিত জানতে যোগাযোগ করুন →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- যোগাযোগ ফর্ম -->
       <section id="contact" class="contact-card">
         <div class="contact-header">
           <h2>যোগাযোগ করুন</h2>
@@ -249,14 +365,27 @@
             <textarea id="message" name="message" placeholder="আপনার বার্তা লিখুন..." required></textarea>
           </div>
 
+          <!-- বাংলাদেশ সময় (Asia/Dhaka) পাঠানোর হিডেন ফিল্ড -->
           <input type="hidden" name="submission_time_bd" id="submission_time_bd">
 
           <button type="submit" id="submitBtn">বার্তা পাঠান</button>
           <p id="statusEl" aria-live="polite"></p>
         </form>
       </section>
+
+      <!-- সোশ্যাল লিংক -->
+      <section class="social-box" aria-label="সোশ্যাল লিংক">
+        <h3>সোশ্যাল মিডিয়ায় যুক্ত হোন</h3>
+        <div class="social-links">
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-btn">Facebook</a>
+          <a href="https://wa.me/8801000000000" target="_blank" rel="noopener noreferrer" class="social-btn">WhatsApp</a>
+          <a href="https://t.me/username" target="_blank" rel="noopener noreferrer" class="social-btn">Telegram</a>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-btn">GitHub</a>
+        </div>
+      </section>
     </main>
 
+    <!-- ফুটার -->
     <footer>
       © ২০২৬ আমার প্রজেক্ট। সর্বস্বত্ব সংরক্ষিত।
     </footer>
