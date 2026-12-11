@@ -1,83 +1,305 @@
-<form id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-  <input type="text" name="name" placeholder="আপনার নাম" required>
-  <input type="email" name="email" placeholder="আপনার ইমেইল" required>
-  <textarea name="message" placeholder="আপনার বার্তা" required></textarea>
-
-  <!-- বাংলাদেশ সময় (Asia/Dhaka) পাঠানোর হিডেন ফিল্ড -->
-  <input type="hidden" name="submission_time_bd" id="submission_time_bd">
-
-  <button type="submit" id="submitBtn">বার্তা পাঠান</button>
-  <p id="statusEl" aria-live="polite"></p>
-</form>
-
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  const form = document.getElementById("contactForm") || document.querySelector("form");
-  const timeInput = document.getElementById("submission_time_bd");
-  const statusEl = document.getElementById("statusEl");
-  const submitBtn = document.getElementById("submitBtn");
-
-  if (!form) return;
-
-  function setBdTimestamp() {
-    if (!timeInput) return;
-    const now = new Date();
-    timeInput.value = new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Asia/Dhaka",
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: true
-    }).format(now);
-  }
-
-  setBdTimestamp();
-
-  form.addEventListener("submit", async function (e) {
-    e.preventDefault();
-    setBdTimestamp();
-
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      submitBtn.textContent = "পাঠানো হচ্ছে...";
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>আমার ল্যান্ডিং পেজ</title>
+  <style>
+    * {
+      box-sizing: border-box;
     }
 
-    try {
-      const response = await fetch(form.action, {
-        method: form.method || "POST",
-        body: new FormData(form),
-        headers: { Accept: "application/json" }
-      });
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      line-height: 1.6;
+    }
 
-      const data = await response.json().catch(() => ({}));
+    /* হেডার সেকশন */
+    header {
+      background-color: #0f172a;
+      color: #ffffff;
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
 
-      if (response.ok) {
-        if (statusEl) {
-          statusEl.style.color = "#059669";
-          statusEl.textContent = "ধন্যবাদ! আপনার বার্তাটি সফলভাবে পাঠানো হয়েছে।";
-        }
-        form.reset();
+    .nav-container {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #38bdf8;
+    }
+
+    /* মূল বডি কন্টেইনার */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 20px 56px;
+    }
+
+    .hero {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 32px 24px;
+      margin-bottom: 32px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+    }
+
+    .hero p {
+      margin: 0 auto 20px;
+      max-width: 620px;
+      color: #475569;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: #0284c7;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .section-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 28px 24px;
+      margin-bottom: 32px;
+    }
+
+    .section-card h2 {
+      margin: 0 0 12px;
+      font-size: 22px;
+    }
+
+    .section-card p.lead {
+      margin: 0 0 20px;
+      color: #475569;
+    }
+
+    /* কন্ট্যাক্ট ফর্ম */
+    #contactForm {
+      max-width: 540px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    #contactForm input,
+    #contactForm textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: inherit;
+      background-color: #ffffff;
+    }
+
+    #contactForm input:focus,
+    #contactForm textarea:focus {
+      outline: none;
+      border-color: #0284c7;
+    }
+
+    #contactForm textarea {
+      min-height: 115px;
+      resize: vertical;
+    }
+
+    #submitBtn {
+      padding: 12px 18px;
+      border: none;
+      border-radius: 8px;
+      background-color: #0f172a;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #submitBtn:hover {
+      background-color: #1e293b;
+    }
+
+    #submitBtn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    #statusEl {
+      margin: 4px 0 0;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #64748b;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- হেডার -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">আমার ব্র্যান্ড</a>
+      <nav>
+        <a href="#about">পরিচিতি</a>
+        <a href="#contact">যোগাযোগ</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- বডি -->
+  <main>
+    <section class="hero">
+      <h1>স্বাগতম আমার ল্যান্ডিং পেজে</h1>
+      <p>সহজ ও দ্রুত যোগাযোগের জন্য নিচের ফর্মটি ব্যবহার করুন। আপনার বার্তাটি আমাদের কাছে সরাসরি পৌঁছে যাবে।</p>
+      <a href="#contact" class="btn-primary">সরাসরি বার্তা পাঠান</a>
+    </section>
+
+    <section id="about" class="section-card">
+      <h2>আমাদের সম্পর্কে</h2>
+      <p class="lead">এখানে আপনি আপনার সেবা, কাজ বা পেজের মূল তথ্য সহজেই যুক্ত করতে পারেন। প্রয়োজন অনুযায়ী লেখাগুলো বদলে নেবেন।</p>
+    </section>
+
+    <section id="contact" class="section-card">
+      <h2>যোগাযোগ করুন</h2>
+      <p class="lead">নাম, ইমেইল এবং আপনার বার্তা লিখে নিচে সাবমিট করুন।</p>
+
+      <!-- কন্ট্যাক্ট ফর্ম -->
+      <form id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <input type="text" name="name" placeholder="আপনার নাম" required>
+        <input type="email" name="email" placeholder="আপনার ইমেইল" required>
+        <textarea name="message" placeholder="আপনার বার্তা" required></textarea>
+
+        <!-- বাংলাদেশ সময় (Asia/Dhaka) পাঠানোর হিডেন ফিল্ড -->
+        <input type="hidden" name="submission_time_bd" id="submission_time_bd">
+
+        <button type="submit" id="submitBtn">বার্তা পাঠান</button>
+        <p id="statusEl" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    © ২০২৬ আমার ব্র্যান্ড। সর্বস্বত্ব সংরক্ষিত।
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const form = document.getElementById("contactForm") || document.querySelector("form");
+      const timeInput = document.getElementById("submission_time_bd");
+      const statusEl = document.getElementById("statusEl");
+      const submitBtn = document.getElementById("submitBtn");
+
+      if (!form) return;
+
+      function setBdTimestamp() {
+        if (!timeInput) return;
+        const now = new Date();
+        timeInput.value = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Dhaka",
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true
+        }).format(now);
+      }
+
+      setBdTimestamp();
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
         setBdTimestamp();
-      } else {
-        if (statusEl) {
-          statusEl.style.color = "#dc2626";
-          statusEl.textContent = data.error || "বার্তা পাঠানো যায়নি, আবার চেষ্টা করুন।";
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "পাঠানো হচ্ছে...";
         }
-      }
-    } catch (err) {
-      if (statusEl) {
-        statusEl.style.color = "#dc2626";
-        statusEl.textContent = "নেটওয়ার্ক সমস্যা হয়েছে। ইন্টারনেট সংযোগ যাচাই করুন।";
-      }
-    } finally {
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "বার্তা পাঠান";
-      }
-    }
-  });
-});
-</script>
+
+        try {
+          const response = await fetch(form.action, {
+            method: form.method || "POST",
+            body: new FormData(form),
+            headers: { Accept: "application/json" }
+          });
+
+          const data = await response.json().catch(() => ({}));
+
+          if (response.ok) {
+            if (statusEl) {
+              statusEl.style.color = "#059669";
+              statusEl.textContent = "ধন্যবাদ! আপনার বার্তাটি সফলভাবে পাঠানো হয়েছে।";
+            }
+            form.reset();
+            setBdTimestamp();
+          } else {
+            if (statusEl) {
+              statusEl.style.color = "#dc2626";
+              statusEl.textContent = data.error || "বার্তা পাঠানো যায়নি, আবার চেষ্টা করুন।";
+            }
+          }
+        } catch (err) {
+          if (statusEl) {
+            statusEl.style.color = "#dc2626";
+            statusEl.textContent = "নেটওয়ার্ক সমস্যা হয়েছে। ইন্টারনেট সংযোগ যাচাই করুন।";
+          }
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "বার্তা পাঠান";
+          }
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
