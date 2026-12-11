@@ -178,7 +178,7 @@
     }
     .portfolio-link:hover { text-decoration: underline; }
 
-    /* যোগাযোগ ফর্ম কার্ড */
+    /* যোগাযোগ ফর্ম ও মোবাইল নম্বর কার্ড */
     .contact-card {
       background-color: #ffffff;
       border-radius: 16px;
@@ -194,6 +194,47 @@
       color: #0f172a;
     }
     .contact-header p { margin: 0; font-size: 15px; color: #475569; }
+    .phone-box {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+    }
+    .phone-box-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .phone-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .phone-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      text-decoration: none;
+      color: #0f172a;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .phone-item:hover {
+      border-color: #1d63ed;
+      color: #1d63ed;
+    }
+    .phone-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: #169c5b;
+    }
     #contactForm { display: flex; flex-direction: column; gap: 14px; }
     .form-group { display: flex; flex-direction: column; gap: 6px; }
     .form-group label { font-size: 14px; font-weight: 700; color: #0f172a; }
@@ -349,11 +390,25 @@
         </div>
       </section>
 
-      <!-- যোগাযোগ ফর্ম -->
+      <!-- যোগাযোগ ফর্ম ও মোবাইল নম্বর -->
       <section id="contact" class="contact-card">
         <div class="contact-header">
           <h2>যোগাযোগ করুন</h2>
-          <p>যেকোনো প্রশ্ন, মতামত বা কাজের প্রয়োজনে নিচের ফর্মটি পূরণ করুন।</p>
+          <p>যেকোনো প্রশ্ন, মতামত বা কাজের প্রয়োজনে সরাসরি কল বা নিচের ফর্মটি পূরণ করুন।</p>
+        </div>
+
+        <div class="phone-box" aria-label="মোবাইল নম্বরসমূহ">
+          <div class="phone-box-title">সরাসরি মোবাইল যোগাযোগ</div>
+          <div class="phone-list">
+            <a href="tel:01747793102" class="phone-item">
+              <span>০১৭৪৭৭৯৩১০২</span>
+              <span class="phone-tag">কল করুন</span>
+            </a>
+            <a href="tel:01907095903" class="phone-item">
+              <span>০১৯০৭০৯৫৯০৩</span>
+              <span class="phone-tag">কল / WhatsApp</span>
+            </a>
+          </div>
         </div>
 
         <form id="contactForm" action="https://formspree.io/f/xqpbplrl" method="POST">
@@ -456,4 +511,9 @@
           }
         } catch (err) {
           if (statusEl) {
-            statusEl.style.color = "#dc262
+            statusEl.style.color = "#dc2626";
+            statusEl.textContent = "নেটওয়ার্ক সমস্যা হয়েছে। ইন্টারনেট সংযোগ যাচাই করুন।";
+          }
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
