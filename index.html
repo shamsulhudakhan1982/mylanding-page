@@ -1,12 +1,65 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>আমার প্রথম পৃষ্ঠা</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>আমার ল্যান্ডিং পেজ</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f7fb;
+      color: #1f2937;
+      line-height: 1.6;
+    }
+
+    .hero {
+      max-width: 720px;
+      margin: 60px auto;
+      padding: 40px 24px;
+      background: #ffffff;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+      color: #0f172a;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: #4b5563;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      background-color: #2563eb;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    .btn:hover {
+      background-color: #1d4ed8;
+    }
+  </style>
 </head>
 <body>
+  <main class="hero">
     <h1>স্বাগতম!</h1>
-    <p>এটি আমার নতুন ল্যান্ডিং পেজ।</p>
+    <p>আমি এখানে আমার নতুন প্রজেক্ট ও কাজের সংক্ষিপ্ত পরিচিতি তুলে ধরছি।</p>
+    <a class="btn" href="#contact">আরও জানুন</a>
+  </main>
 </body>
 </html>
