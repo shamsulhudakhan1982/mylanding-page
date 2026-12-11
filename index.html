@@ -318,13 +318,19 @@
       color: #64748b;
       padding: 4px 0 16px;
     }
+    footer a {
+      color: #1d63ed;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
   <div class="container">
     <!-- হেডার -->
     <header>
-      <a href="#" class="brand">মোঃ শামসুল হুদা খান</a>
+      <a href="https://shamsulhudakhan1982.github.io/mylanding-page/" class="brand">মোঃ শামসুল হুদা খান</a>
       <nav>
         <a href="#services">সেবাসমূহ</a>
         <a href="#portfolio">পোর্টফোলিও</a>
@@ -378,7 +384,7 @@
             <span class="portfolio-badge">ওয়েব প্রজেক্ট</span>
             <h3>রেসপন্সিভ ল্যান্ডিং পেজ</h3>
             <p>আধুনিক লেআউট ও দ্রুত লোডিং সুবিধাসহ কাস্টম ওয়েব পেজ ডিজাইন ও ডেভেলপমেন্ট।</p>
-            <a href="#contact" class="portfolio-link">এই কাজের বিষয়ে জানুন →</a>
+            <a href="https://shamsulhudakhan1982.github.io/mylanding-page/" target="_blank" rel="noopener noreferrer" class="portfolio-link">লাইভ পেজ দেখুন →</a>
           </div>
 
           <div class="portfolio-card">
@@ -439,6 +445,7 @@
       <section class="social-box" aria-label="সোশ্যাল লিংক">
         <h3>সোশ্যাল মিডিয়ায় যুক্ত হোন</h3>
         <div class="social-links">
+          <a href="https://shamsulhudakhan1982.github.io/mylanding-page/" target="_blank" rel="noopener noreferrer" class="social-btn">Website</a>
           <a href="https://wa.me/8801907095903" target="_blank" rel="noopener noreferrer" class="social-btn">WhatsApp</a>
           <a href="https://t.me/tusharboy25" target="_blank" rel="noopener noreferrer" class="social-btn">Telegram</a>
           <a href="https://github.com/shamsulhudakhan1982" target="_blank" rel="noopener noreferrer" class="social-btn">GitHub</a>
@@ -448,7 +455,7 @@
 
     <!-- ফুটার -->
     <footer>
-      © ২০২৬ মোঃ শামসুল হুদা খান। সর্বস্বত্ব সংরক্ষিত।
+      © ২০২৬ <a href="https://shamsulhudakhan1982.github.io/mylanding-page/" target="_blank" rel="noopener noreferrer">মোঃ শামসুল হুদা খান</a>। সর্বস্বত্ব সংরক্ষিত।
     </footer>
   </div>
 
@@ -517,3 +524,11 @@
         } finally {
           if (submitBtn) {
             submitBtn.disabled = false;
+            submitBtn.textContent = "বার্তা পাঠান";
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
