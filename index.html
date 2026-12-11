@@ -167,4 +167,306 @@
     .portfolio-card p {
       margin: 0 0 14px;
       font-size: 14px;
-      color: #4
+      color: #475569;
+    }
+    .portfolio-link {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      color: #169c5b;
+    }
+    .portfolio-link:hover { text-decoration: underline; }
+
+    /* যোগাযোগ ফর্ম কার্ড */
+    .contact-card {
+      background-color: #ffffff;
+      border-radius: 16px;
+      padding: 28px 20px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      margin-bottom: 24px;
+    }
+    .contact-header { text-align: center; margin-bottom: 22px; }
+    .contact-header h2 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .contact-header p { margin: 0; font-size: 15px; color: #475569; }
+    #contactForm { display: flex; flex-direction: column; gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 14px; font-weight: 700; color: #0f172a; }
+    #contactForm input,
+    #contactForm textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: inherit;
+      color: #0f172a;
+      background-color: #ffffff;
+    }
+    #contactForm input::placeholder,
+    #contactForm textarea::placeholder { color: #94a3b8; }
+    #contactForm input:focus,
+    #contactForm textarea:focus { outline: none; border-color: #1d63ed; }
+    #contactForm textarea { min-height: 120px; resize: vertical; }
+    #submitBtn {
+      margin-top: 6px;
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 8px;
+      background-color: #169c5b;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #submitBtn:hover { background-color: #13854d; }
+    #submitBtn:disabled { opacity: 0.65; cursor: not-allowed; }
+    #statusEl {
+      margin: 4px 0 0;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* সোশ্যাল লিংক ও ফুটার */
+    .social-box {
+      background-color: #ffffff;
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+      margin-bottom: 18px;
+    }
+    .social-box h3 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .social-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .social-btn {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: #0f172a;
+      background-color: #f1f5f9;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+    }
+    .social-btn:hover {
+      background-color: #0b192c;
+      color: #ffffff;
+      border-color: #0b192c;
+    }
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: #64748b;
+      padding: 4px 0 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- হেডার -->
+    <header>
+      <a href="#" class="brand">আমার প্রজেক্ট</a>
+      <nav>
+        <a href="#services">সেবাসমূহ</a>
+        <a href="#portfolio">পোর্টফোলিও</a>
+        <a href="#contact">যোগাযোগ</a>
+      </nav>
+    </header>
+
+    <!-- বডি -->
+    <main>
+      <!-- হিরো সেকশন -->
+      <section class="hero">
+        <h1>স্বাগতম! আপনার ডিজিটাল সমাধান এখন হাতের মুঠোয়</h1>
+        <p>আধুনিক ও রেসপন্সিভ ওয়েব পেজের মাধ্যমে দ্রুত তথ্য উপস্থাপন এবং সরাসরি যোগাযোগের সহজ ব্যবস্থা।</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-green">সরাসরি বার্তা পাঠান</a>
+          <a href="#portfolio" class="btn-outline">পোর্টফোলিও দেখুন</a>
+        </div>
+      </section>
+
+      <!-- মূল বৈশিষ্ট্য ও সেবা -->
+      <section id="services">
+        <h2 class="section-title">মূল বৈশিষ্ট্য ও সেবা</h2>
+        <div class="features">
+          <div class="feature-card">
+            <h3>দ্রুত ও নির্ভুল সমাধান</h3>
+            <p>সহজ ও কার্যকর উপায়ে দৈনন্দিন কাজের স্মার্ট ডিজিটাল সমাধান।</p>
+          </div>
+          <div class="feature-card">
+            <h3>সব ডিভাইসে মানানসই</h3>
+            <p>মোবাইল, ট্যাবলেট ও কম্পিউটার—সব স্ক্রিনে পরিষ্কার ও সুন্দর লেআউট।</p>
+          </div>
+          <div class="feature-card">
+            <h3>সরাসরি ইমেইল বার্তা</h3>
+            <p>কোনো বাড়তি সার্ভার ঝামেলা ছাড়াই ফর্ম পূরণ করে সরাসরি বার্তা পাঠানোর সুবিধা।</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- পোর্টফোলিও কার্ড সেকশন -->
+      <section id="portfolio">
+        <h2 class="section-title">পোর্টফোলিও</h2>
+        <div class="portfolio-list">
+          <div class="portfolio-card">
+            <span class="portfolio-badge">ম্যানেজমেন্ট ও অপারেশনস</span>
+            <h3>Zonal Manager — Brother's Trading</h3>
+            <p>জোনাল পর্যায়ে টিম সমন্বয়, অপারেশনস পরিচালনা, ক্লায়েন্ট যোগাযোগ এবং নিয়মিত রিপোর্টিং ও ফলো-আপের বাস্তব অভিজ্ঞতা।</p>
+            <a href="#contact" class="portfolio-link">কাজের বিষয়ে কথা বলুন →</a>
+          </div>
+
+          <div class="portfolio-card">
+            <span class="portfolio-badge">ওয়েব প্রজেক্ট</span>
+            <h3>রেসপন্সিভ ল্যান্ডিং পেজ</h3>
+            <p>আধুনিক লেআউট ও দ্রুত লোডিং সুবিধাসহ কাস্টম ওয়েব পেজ ডিজাইন ও ডেভেলপমেন্ট।</p>
+            <a href="#contact" class="portfolio-link">এই কাজের বিষয়ে জানুন →</a>
+          </div>
+
+          <div class="portfolio-card">
+            <span class="portfolio-badge">অটোমেশন ও ফর্ম</span>
+            <h3>স্মার্ট কন্ট্যাক্ট ও নোটিফিকেশন সিস্টেম</h3>
+            <p>বাংলাদেশ সময়সহ ফর্ম সাবমিশন এবং একাধিক চ্যানেলে তাৎক্ষণিক বার্তা পাওয়ার ব্যবস্থা।</p>
+            <a href="#contact" class="portfolio-link">বিস্তারিত জানতে যোগাযোগ করুন →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- যোগাযোগ ফর্ম -->
+      <section id="contact" class="contact-card">
+        <div class="contact-header">
+          <h2>যোগাযোগ করুন</h2>
+          <p>যেকোনো প্রশ্ন, মতামত বা কাজের প্রয়োজনে নিচের ফর্মটি পূরণ করুন।</p>
+        </div>
+
+        <form id="contactForm" action="https://formspree.io/f/xqpbplrl" method="POST">
+          <div class="form-group">
+            <label for="name">আপনার নাম</label>
+            <input type="text" id="name" name="name" placeholder="আপনার নাম লিখুন" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">আপনার ইমেইল</label>
+            <input type="email" id="email" name="email" placeholder="example@mail.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="message">বার্তা</label>
+            <textarea id="message" name="message" placeholder="আপনার বার্তা লিখুন..." required></textarea>
+          </div>
+
+          <!-- বাংলাদেশ সময় (Asia/Dhaka) পাঠানোর হিডেন ফিল্ড -->
+          <input type="hidden" name="submission_time_bd" id="submission_time_bd">
+
+          <button type="submit" id="submitBtn">বার্তা পাঠান</button>
+          <p id="statusEl" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- সোশ্যাল লিংক -->
+      <section class="social-box" aria-label="সোশ্যাল লিংক">
+        <h3>সোশ্যাল মিডিয়ায় যুক্ত হোন</h3>
+        <div class="social-links">
+          <a href="https://wa.me/8801907095903" target="_blank" rel="noopener noreferrer" class="social-btn">WhatsApp</a>
+          <a href="https://t.me/tusharboy25" target="_blank" rel="noopener noreferrer" class="social-btn">Telegram</a>
+          <a href="https://github.com/shamsulhudakhan1982" target="_blank" rel="noopener noreferrer" class="social-btn">GitHub</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- ফুটার -->
+    <footer>
+      © ২০২৬ আমার প্রজেক্ট। সর্বস্বত্ব সংরক্ষিত।
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const form = document.getElementById("contactForm") || document.querySelector("form");
+      const timeInput = document.getElementById("submission_time_bd");
+      const statusEl = document.getElementById("statusEl");
+      const submitBtn = document.getElementById("submitBtn");
+
+      if (!form) return;
+
+      function setBdTimestamp() {
+        if (!timeInput) return;
+        const now = new Date();
+        timeInput.value = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Dhaka",
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true
+        }).format(now);
+      }
+
+      setBdTimestamp();
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        setBdTimestamp();
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "পাঠানো হচ্ছে...";
+        }
+
+        try {
+          const response = await fetch(form.action, {
+            method: form.method || "POST",
+            body: new FormData(form),
+            headers: { Accept: "application/json" }
+          });
+
+          const data = await response.json().catch(() => ({}));
+
+          if (response.ok) {
+            if (statusEl) {
+              statusEl.style.color = "#059669";
+              statusEl.textContent = "ধন্যবাদ! আপনার বার্তাটি সফলভাবে পাঠানো হয়েছে।";
+            }
+            form.reset();
+            setBdTimestamp();
+          } else {
+            if (statusEl) {
+              statusEl.style.color = "#dc2626";
+              statusEl.textContent = data.error || "বার্তা পাঠানো যায়নি, আবার চেষ্টা করুন।";
+            }
+          }
+        } catch (err) {
+          if (statusEl) {
+            statusEl.style.color = "#dc2626";
+            statusEl.textContent = "নেটওয়ার্ক সমস্যা হয়েছে। ইন্টারনেট সংযোগ যাচাই করুন।";
+          }
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "বার্তা পাঠান";
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
