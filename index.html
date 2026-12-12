@@ -17,7 +17,7 @@
     .container {
       max-width: 540px;
       margin: 0 auto;
-      padding: 16px 16px 78px;
+      padding: 16px 16px 86px;
     }
     header {
       background-color: #0f172a;
@@ -360,6 +360,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 5px;
       background-color: #16a34a;
       color: #ffffff;
       text-decoration: none;
@@ -427,30 +428,31 @@
       gap: 10px;
     }
     .social-btn {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       text-decoration: none;
       font-size: 14px;
-      font-weight: 600;
-      color: #0f172a;
-      background-color: #f1f5f9;
-      padding: 8px 14px;
+      font-weight: 700;
+      color: #ffffff;
+      background-color: #0f172a;
+      padding: 9px 14px;
       border-radius: 8px;
-      border: 1px solid #e2e8f0;
     }
     .social-btn:hover {
-      background-color: #0f172a;
-      color: #ffffff;
-      border-color: #0f172a;
+      opacity: 0.92;
     }
     .social-btn.fb-btn {
       background-color: #1877f2;
-      color: #ffffff;
-      border-color: #1877f2;
     }
     .social-btn.tg-btn {
       background-color: #0284c7;
-      color: #ffffff;
-      border-color: #0284c7;
+    }
+    .social-btn.wa-btn {
+      background-color: #16a34a;
+    }
+    .social-btn.web-btn {
+      background-color: #0f5132;
     }
     .location-note {
       margin-top: 14px;
@@ -476,17 +478,23 @@
       position: fixed;
       bottom: 18px;
       right: 18px;
-      background-color: #16a34a;
+      background-color: #25d366;
       color: #ffffff;
       text-decoration: none;
-      padding: 11px 16px;
+      padding: 10px 16px;
       border-radius: 999px;
       font-size: 14px;
-      font-weight: 700;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
-      z-index: 999;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.28);
+      border: 2px solid #ffffff;
+      z-index: 9999;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
     }
-    .floating-wa:hover { background-color: #15803d; }
+    .floating-wa:hover {
+      background-color: #16a34a;
+    }
   </style>
 </head>
 <body>
@@ -650,7 +658,12 @@
                 <span>০১৯০৭-০৯৫৯০৩</span>
                 <span class="phone-tag">হটলাইন / WhatsApp</span>
               </a>
-              <a href="https://wa.me/8801907095903" target="_blank" rel="noopener noreferrer" class="wa-inline-btn">WhatsApp</a>
+              <a href="https://wa.me/8801907095903" target="_blank" rel="noopener noreferrer" class="wa-inline-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.88 11.88 0 0 0 5.74 1.46h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.41z"/>
+                </svg>
+                <span>WhatsApp</span>
+              </a>
             </div>
             <a href="tel:01747793102" class="phone-item">
               <span>০১৭৪৭-৭৯৩১০২</span>
@@ -706,5 +719,107 @@
         <div class="social-links">
           <a href="https://www.facebook.com/tusharboy25/" target="_blank" rel="noopener noreferrer" class="social-btn fb-btn">Facebook</a>
           <a href="https://t.me/tusharboy25" target="_blank" rel="noopener noreferrer" class="social-btn tg-btn">Telegram</a>
-          <a href="https://wa.me/8801907095903" target="_blank" rel="noopener noreferrer" class="social-btn">WhatsApp</a>
-          <a href="https://www.bionicsbd.com" target="_blank" rel="noopener noreferrer" class="social-btn">
+          <a href="https://wa.me/8801907095903" target="_blank" rel="noopener noreferrer" class="social-btn wa-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.88 11.88 0 0 0 5.74 1.46h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.41z"/>
+            </svg>
+            <span>WhatsApp</span>
+          </a>
+          <a href="https://www.bionicsbd.com" target="_blank" rel="noopener noreferrer" class="social-btn web-btn">Bionics Web</a>
+        </div>
+        <div class="location-note">📍 যশোর জোন, বাংলাদেশ (Asia/Dhaka)</div>
+      </section>
+    </main>
+
+    <footer>
+      © ২০২৬ <a href="https://shamsulhudakhan1982.github.io/mylanding-page/" target="_blank" rel="noopener noreferrer">মোঃ শামসুল হুদা খান</a> — জোনাল সেলস ম্যানেজার<br>
+      BIONICS Concrete Chemical Company Ltd. • সর্বস্বত্ব সংরক্ষিত।
+    </footer>
+  </div>
+
+  <a href="https://wa.me/8801907095903" target="_blank" rel="noopener noreferrer" class="floating-wa" aria-label="WhatsApp-এ মেসেজ করুন">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.88 11.88 0 0 0 5.74 1.46h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.41z"/>
+    </svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const form = document.getElementById("contactForm");
+      const timeInput = document.getElementById("Submission_time_bd");
+      const statusEl = document.getElementById("statusEl");
+      const submitBtn = document.getElementById("submitBtn");
+
+      function getBdTimestamp() {
+        const now = new Date();
+        const bdDate = new Date(now.getTime() + 6 * 60 * 60 * 1000);
+        const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        const dd = String(bdDate.getUTCDate()).padStart(2, "0");
+        const mmm = months[bdDate.getUTCMonth()];
+        const yyyy = bdDate.getUTCFullYear();
+        let hours = bdDate.getUTCHours();
+        const ampm = hours >= 12 ? "pm" : "am";
+        hours = hours % 12;
+        if (hours === 0) hours = 12;
+        const hh = String(hours).padStart(2, "0");
+        const mm = String(bdDate.getUTCMinutes()).padStart(2, "0");
+        const ss = String(bdDate.getUTCSeconds()).padStart(2, "0");
+        return `${dd} ${mmm} ${yyyy}, ${hh}:${mm}:${ss} ${ampm}`;
+      }
+
+      if (timeInput) {
+        timeInput.value = getBdTimestamp();
+      }
+
+      if (!form) return;
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const ts = getBdTimestamp();
+        if (timeInput) timeInput.value = ts;
+
+        const formData = new FormData(form);
+        formData.set("Submission_time_bd", ts);
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "পাঠানো হচ্ছে...";
+        }
+
+        try {
+          const response = await fetch(form.action, {
+            method: "POST",
+            body: formData,
+            headers: { Accept: "application/json" }
+          });
+
+          if (response.ok) {
+            if (statusEl) {
+              statusEl.style.color = "#15803d";
+              statusEl.textContent = "ধন্যবাদ! আপনার বার্তাটি সফলভাবে পাঠানো হয়েছে।";
+            }
+            form.reset();
+            if (timeInput) timeInput.value = getBdTimestamp();
+          } else {
+            if (statusEl) {
+              statusEl.style.color = "#dc2626";
+              statusEl.textContent = "বার্তা পাঠানো যায়নি, আবার চেষ্টা করুন।";
+            }
+          }
+        } catch (err) {
+          if (statusEl) {
+            statusEl.style.color = "#dc2626";
+            statusEl.textContent = "নেটওয়ার্ক সমস্যা হয়েছে। আবার চেষ্টা করুন।";
+          }
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "বার্তা পাঠান";
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
