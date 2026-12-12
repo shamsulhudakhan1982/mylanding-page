@@ -520,7 +520,6 @@
         <svg class="bionics-logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="BIONICS লোগো">
           <circle cx="50" cy="50" r="46" fill="#0f5132" stroke="#22c55e" stroke-width="5"/>
           <circle cx="50" cy="50" r="38" fill="none" stroke="#86efac" stroke-width="2" stroke-dasharray="4 3"/>
-          <!-- ফ্লাস্ক/বিকার আইকন -->
           <path d="M43 26 H57 V38 L72 67 C74 71 71 76 66 76 H34 C29 76 26 71 28 67 L43 38 Z" fill="#ffffff" stroke="#16a34a" stroke-width="3" stroke-linejoin="round"/>
           <path d="M35 61 H65 L68 68 C69 70 67 72 65 72 H35 C33 72 31 70 32 68 Z" fill="#22c55e"/>
           <circle cx="46" cy="66" r="2.5" fill="#ffffff"/>
@@ -580,7 +579,9 @@
           <div class="feature-card blue-border">
             <span class="prod-tag blue-tag">Damp Proof Interior</span>
             <h3>Water Sealer (ওয়াটার সিলার)</h3>
-            <p>দেয়াল ও ছাদের আর্দ্রতা, লোনা ধরা, ড্যাম্প ও ফাঙ্গাস প্রতিরোধ করে রঙের স্থায়িত্ব বাড়ায়। (প্যাক সাইজ: ০.৮৫ লিমি. ও ৩.৮২ লিমি.)</p>
+            <p>ঘরের ভেতরের ও বাইরের দেয়াল এবং ছাদের জন্য উপযোগী। ক্ষুদ্র ছিদ্র বন্ধ করে অ্যালকালি, লোনা, ড্যাম্প ও স্যাঁতসেঁতে ভাব প্রতিরোধ করে এবং রঙের উজ্জ্বলতা ও মসৃণ ফিনিশিং বাড়ায়।<br>
+            <strong>প্যাক সাইজ:</strong> ৩.৬৪ লি. ও ১৮.২ লি.<br>
+            <strong>ব্যবহার:</strong> ১ লিটার ওয়াটার বেইসড সিলারের সাথে ১ লিটার পানি (১:১) মিশিয়ে ব্রাশ বা রোলারে ১ কোট দিন; পরবর্তী কোটের আগে ৬ ঘণ্টা শুকিয়ে নিন। (Lead Free ও ISO সার্টিফায়েড)</p>
           </div>
 
           <div class="feature-card amber-border">
@@ -590,10 +591,10 @@
           </div>
 
           <div class="feature-card amber-border">
-            <span class="prod-tag amber-tag">Masonry & Piling</span>
+            <span class="prod-tag amber-tag">Block Admixture & Piling</span>
             <h3>Block Care ও Bentonite Powder</h3>
-            <p><strong>Block Care:</strong> ইট ও ব্লক গাঁথুনির শক্তিশালী বন্ডিং ও ফিনিশিংয়ের জন্য।<br>
-            <strong>Bentonite Powder:</strong> পাইলিং, বোরিং ও মাটি ধরে রাখার কাজে ব্যবহৃত উচ্চমানের কেমিক্যাল।</p>
+            <p><strong>Block Care:</strong> ব্লক ও পেভমেন্ট টাইলস তৈরির উচ্চমানের পানি হ্রাসকারী সুপার প্লাস্টিসাইজিং অ্যাডমিক্সচার—উচ্চ গতিতে দ্রুত তৈরি ও মসৃণ সারফেস ফিনিশিংয়ে কার্যকর। (প্রতি বস্তা সিমেন্টে ১০০–২০০ মিলি লিটার)<br>
+            <strong>Bentonite Powder:</strong> পাইলিং করার সময় মাটির ক্ষয় ও মাটি ধসে পাড় ভেঙে পড়া রোধ করে পাইলিং মজবুত রাখে। (প্রতি ১০০ লিটার পানিতে ১ থেকে ১.৫ কেজি)</p>
           </div>
         </div>
       </section>
@@ -743,89 +744,3 @@
         <div class="location-note">📍 যশোর জোন, বাংলাদেশ (Asia/Dhaka)</div>
       </section>
     </main>
-
-    <!-- ফুটার -->
-    <footer>
-      © ২০২৬ <a href="https://shamsulhudakhan1982.github.io/mylanding-page/" target="_blank" rel="noopener noreferrer">মোঃ শামসুল হুদা খান</a> — জোনাল সেলস ম্যানেজার<br>
-      BIONICS Concrete Chemical Company Ltd. • সর্বস্বত্ব সংরক্ষিত।
-    </footer>
-  </div>
-
-  <!-- ফ্লোটিং WhatsApp বাটন -->
-  <a href="https://wa.me/8801907095903" target="_blank" rel="noopener noreferrer" class="floating-wa" aria-label="WhatsApp-এ মেসেজ করুন">
-    <span>WhatsApp</span>
-  </a>
-
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      const form = document.getElementById("contactForm");
-      const timeInput = document.getElementById("submission_time_bd");
-      const statusEl = document.getElementById("statusEl");
-      const submitBtn = document.getElementById("submitBtn");
-
-      if (!form) return;
-
-      function setBdTimestamp() {
-        if (!timeInput) return;
-        const now = new Date();
-        timeInput.value = new Intl.DateTimeFormat("en-GB", {
-          timeZone: "Asia/Dhaka",
-          day: "2-digit",
-          month: "short",
-          year: "numeric",
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-          hour12: true
-        }).format(now);
-      }
-
-      setBdTimestamp();
-
-      form.addEventListener("submit", async function (e) {
-        e.preventDefault();
-        setBdTimestamp();
-
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          submitBtn.textContent = "পাঠানো হচ্ছে...";
-        }
-
-        try {
-          const response = await fetch(form.action, {
-            method: "POST",
-            body: new FormData(form),
-            headers: { Accept: "application/json" }
-          });
-
-          const data = await response.json().catch(() => ({}));
-
-          if (response.ok) {
-            if (statusEl) {
-              statusEl.style.color = "#15803d";
-              statusEl.textContent = "ধন্যবাদ! আপনার বার্তাটি সফলভাবে পাঠানো হয়েছে।";
-            }
-            form.reset();
-            setBdTimestamp();
-          } else {
-            if (statusEl) {
-              statusEl.style.color = "#dc2626";
-              statusEl.textContent = data.error || "বার্তা পাঠানো যায়নি, আবার চেষ্টা করুন।";
-            }
-          }
-        } catch (err) {
-          if (statusEl) {
-            statusEl.style.color = "#dc2626";
-            statusEl.textContent = "নেটওয়ার্ক সমস্যা হয়েছে। ইন্টারনেট সংযোগ যাচাই করুন।";
-          }
-        } finally {
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = "বার্তা পাঠান";
-          }
-        }
-      });
-    });
-  </script>
-</body>
-</html>
