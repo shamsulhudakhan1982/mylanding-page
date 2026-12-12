@@ -25,7 +25,7 @@
       background-color: #0f172a;
       color: #ffffff;
       border-radius: 10px;
-      padding: 14px 18px;
+      padding: 12px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -33,11 +33,32 @@
       margin-bottom: 18px;
       flex-wrap: wrap;
     }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #ffffff;
+    }
+    .bionics-logo-svg {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
     .brand {
       color: #ffffff;
-      text-decoration: none;
       font-size: 15px;
       font-weight: 700;
+    }
+    .brand-sub {
+      color: #86efac;
+      font-size: 11px;
+      font-weight: 600;
     }
     nav {
       display: flex;
@@ -243,6 +264,23 @@
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
       border: 1px solid #e2e8f0;
     }
+    .company-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .company-logo-box {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+    }
     .portfolio-badge {
       display: inline-block;
       background-color: #eff6ff;
@@ -308,7 +346,13 @@
       flex-direction: column;
       gap: 8px;
     }
+    .phone-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
     .phone-item {
+      flex: 1;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -327,8 +371,24 @@
     }
     .phone-tag {
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       color: #16a34a;
+    }
+    .wa-inline-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #16a34a;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 0 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .wa-inline-btn:hover {
+      background-color: #15803d;
     }
     #contactForm { display: flex; flex-direction: column; gap: 14px; }
     .form-group { display: flex; flex-direction: column; gap: 6px; }
@@ -454,9 +514,24 @@
 </head>
 <body>
   <div class="container">
-    <!-- হেডার -->
+    <!-- হেডার ও মার্ক করা BIONICS লোগো -->
     <header>
-      <a href="#top" class="brand">মোঃ শামসুল হুদা খান</a>
+      <a href="#top" class="brand-wrap">
+        <svg class="bionics-logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="BIONICS লোগো">
+          <circle cx="50" cy="50" r="46" fill="#0f5132" stroke="#22c55e" stroke-width="5"/>
+          <circle cx="50" cy="50" r="38" fill="none" stroke="#86efac" stroke-width="2" stroke-dasharray="4 3"/>
+          <!-- ফ্লাস্ক/বিকার আইকন -->
+          <path d="M43 26 H57 V38 L72 67 C74 71 71 76 66 76 H34 C29 76 26 71 28 67 L43 38 Z" fill="#ffffff" stroke="#16a34a" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M35 61 H65 L68 68 C69 70 67 72 65 72 H35 C33 72 31 70 32 68 Z" fill="#22c55e"/>
+          <circle cx="46" cy="66" r="2.5" fill="#ffffff"/>
+          <circle cx="55" cy="64" r="2" fill="#ffffff"/>
+          <circle cx="51" cy="69" r="1.8" fill="#ffffff"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand">মোঃ শামসুল হুদা খান</span>
+          <span class="brand-sub">BIONICS Concrete Chemical</span>
+        </span>
+      </a>
       <nav>
         <a href="#products">প্রোডাক্ট</a>
         <a href="#services">সার্ভিস</a>
@@ -564,8 +639,23 @@
           </div>
 
           <div class="portfolio-card">
-            <span class="portfolio-badge">BIONICS Concrete Chemical Co. Ltd.</span>
-            <h3>কোম্পানি ও ফ্যাক্টরি পরিচিতি</h3>
+            <div class="company-head">
+              <div class="company-logo-box">
+                <svg class="bionics-logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="BIONICS লোগো">
+                  <circle cx="50" cy="50" r="46" fill="#0f5132" stroke="#22c55e" stroke-width="5"/>
+                  <circle cx="50" cy="50" r="38" fill="none" stroke="#86efac" stroke-width="2" stroke-dasharray="4 3"/>
+                  <path d="M43 26 H57 V38 L72 67 C74 71 71 76 66 76 H34 C29 76 26 71 28 67 L43 38 Z" fill="#ffffff" stroke="#16a34a" stroke-width="3" stroke-linejoin="round"/>
+                  <path d="M35 61 H65 L68 68 C69 70 67 72 65 72 H35 C33 72 31 70 32 68 Z" fill="#22c55e"/>
+                  <circle cx="46" cy="66" r="2.5" fill="#ffffff"/>
+                  <circle cx="55" cy="64" r="2" fill="#ffffff"/>
+                  <circle cx="51" cy="69" r="1.8" fill="#ffffff"/>
+                </svg>
+              </div>
+              <div>
+                <span class="portfolio-badge" style="margin-bottom:4px;">BIONICS Concrete Chemical Co. Ltd.</span>
+                <h3 style="margin:0;">কোম্পানি ও ফ্যাক্টরি পরিচিতি</h3>
+              </div>
+            </div>
             <p>২০১৯ সাল থেকে বাংলাদেশের কনক্রিট ও কনস্ট্রাকশন কেমিক্যাল শিল্পে বিশ্বস্ত নাম। বুয়েট পরীক্ষিত (BUET Tested), Non-Toxic ও Eco-Friendly মানসম্মত পণ্য উৎপাদনকারী প্রতিষ্ঠান।<br>
             <strong>কর্পোরেট অফিস:</strong> ২৭/এ, রোড #৩, শ্যামলী, ঢাকা-১২০৭।<br>
             <strong>ফ্যাক্টরি:</strong> কেরানীগঞ্জ, ঢাকা।</p>
@@ -584,10 +674,13 @@
         <div class="phone-box" aria-label="মোবাইল নম্বরসমূহ">
           <div class="phone-box-title">সরাসরি মোবাইল ও হটলাইন যোগাযোগ</div>
           <div class="phone-list">
-            <a href="tel:01907095903" class="phone-item">
-              <span>০১৯০৭-০৯৫৯০৩</span>
-              <span class="phone-tag">হটলাইন কল</span>
-            </a>
+            <div class="phone-row">
+              <a href="tel:01907095903" class="phone-item">
+                <span>০১৯০৭-০৯৫৯০৩</span>
+                <span class="phone-tag">হটলাইন / WhatsApp</span>
+              </a>
+              <a href="https://wa.me/8801907095903" target="_blank" rel="noopener noreferrer" class="wa-inline-btn">WhatsApp</a>
+            </div>
             <a href="tel:01747793102" class="phone-item">
               <span>০১৭৪৭-৭৯৩১০২</span>
               <span class="phone-tag">পার্সোনাল কল</span>
