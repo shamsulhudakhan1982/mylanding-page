@@ -725,7 +725,7 @@
           </div>
 
           <!-- বাংলাদেশ সময় (Asia/Dhaka) পাঠানোর হিডেন ফিল্ড -->
-          <input type="hidden" name="submission_time_bd" id="submission_time_bd">
+          <input type="hidden" name="Submission_time_bd" id="Submission_time_bd">
 
           <button type="submit" id="submitBtn">বার্তা পাঠান</button>
           <p id="statusEl" aria-live="polite"></p>
@@ -744,3 +744,119 @@
         <div class="location-note">📍 যশোর জোন, বাংলাদেশ (Asia/Dhaka)</div>
       </section>
     </main>
+
+    <!-- ফুটার -->
+    <footer>
+      © ২০২৬ <a href="https://shamsulhudakhan1982.github.io/mylanding-page/" target="_blank" rel="noopener noreferrer">মোঃ শামসুল হুদা খান</a> — জোনাল সেলস ম্যানেজার<br>
+      BIONICS Concrete Chemical Company Ltd. • সর্বস্বত্ব সংরক্ষিত।
+    </footer>
+  </div>
+
+  <!-- ফ্লোটিং WhatsApp বাটন -->
+  <a href="https://wa.me/8801907095903" target="_blank" rel="noopener noreferrer" class="floating-wa" aria-label="WhatsApp-এ মেসেজ করুন">
+    <span>WhatsApp</span>
+  </a>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const form = document.getElementById("contactForm");
+      const timeInput = document.getElementById("Submission_time_bd");
+      const statusEl = document.getElementById("statusEl");
+      const submitBtn = document.getElementById("submitBtn");
+
+      if (!form) return;
+
+      function getBdTimestamp() {
+        const now = new Date();
+        try {
+          return new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Asia/Dhaka",
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: true
+          }).format(now);
+        } catch (e) {
+          // ফলব্যাক: UTC + 6 ঘণ্টা (বাংলাদেশ সময়)
+          const bdDate = new Date(now.getTime() + 6 * 60 * 60 * 1000);
+          const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+          const dd = String(bdDate.getUTCDate()).padStart(2, "0");
+          const mmm = months[bdDate.getUTCMonth()];
+          const yyyy = bdDate.getUTCFullYear();
+          let hours = bdDate.getUTCHours();
+          const ampm = hours >= 12 ? "pm" : "am";
+          hours = hours % 12;
+          if (hours === 0) hours = 12;
+          const hh = String(hours).padStart(2, "0");
+          const mm = String(bdDate.getUTCMinutes()).padStart(2, "0");
+          const ss = String(bdDate.getUTCSeconds()).padStart(2, "0");
+          return `${dd} ${mmm} ${yyyy}, ${hh}:${mm}:${ss} ${ampm}`;
+        }
+      }
+
+      function syncTimestampIntoFormData(formData) {
+        const ts = getBdTimestamp();
+        if (timeInput) {
+          timeInput.value = ts;
+        }
+        formData.set("Submission_time_bd", ts);
+        return formData;
+      }
+
+      if (timeInput) {
+        timeInput.value = getBdTimestamp();
+      }
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        const payload = syncTimestampIntoFormData(new FormData(form));
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "পাঠানো হচ্ছে...";
+        }
+
+        try {
+          const response = await fetch(form.action, {
+            method: "POST",
+            body: payload,
+            headers: { Accept: "application/json" }
+          });
+
+          const data = await response.json().catch(() => ({}));
+
+          if (response.ok) {
+            if (statusEl) {
+              statusEl.style.color = "#15803d";
+              statusEl.textContent = "ধন্যবাদ! আপনার বার্তাটি সফলভাবে পাঠানো হয়েছে।";
+            }
+            form.reset();
+            if (timeInput) {
+              timeInput.value = getBdTimestamp();
+            }
+          } else {
+            if (statusEl) {
+              statusEl.style.color = "#dc2626";
+              statusEl.textContent = data.error || "বার্তা পাঠানো যায়নি, আবার চেষ্টা করুন।";
+            }
+          }
+        } catch (err) {
+          if (statusEl) {
+            statusEl.style.color = "#dc2626";
+            statusEl.textContent = "নেটওয়ার্ক সমস্যা হয়েছে। ইন্টারনেট সংযোগ যাচাই করুন।";
+          }
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "বার্তা পাঠান";
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
