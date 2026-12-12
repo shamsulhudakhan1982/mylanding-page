@@ -31,32 +31,29 @@
       margin-bottom: 18px;
       flex-wrap: wrap;
     }
-    .brand-wrap {
+    .brand-box {
       display: flex;
       align-items: center;
       gap: 10px;
-      text-decoration: none;
+    }
+    .logo-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: #16a34a;
       color: #ffffff;
-    }
-    .bionics-logo-svg {
-      width: 38px;
-      height: 38px;
-      flex-shrink: 0;
-    }
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.2;
+      font-weight: 800;
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #86efac;
     }
     .brand {
       color: #ffffff;
+      text-decoration: none;
       font-size: 15px;
       font-weight: 700;
-    }
-    .brand-sub {
-      color: #86efac;
-      font-size: 11px;
-      font-weight: 600;
     }
     nav {
       display: flex;
@@ -74,20 +71,18 @@
       background: linear-gradient(135deg, #0b192c 0%, #14366e 55%, #15803d 100%);
       color: #ffffff;
       border-radius: 16px;
-      padding: 30px 22px;
+      padding: 28px 20px;
       text-align: center;
-      margin-bottom: 26px;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.15);
+      margin-bottom: 24px;
       border-bottom: 4px solid #22c55e;
     }
     .profile-photo {
-      width: 112px;
-      height: 112px;
+      width: 110px;
+      height: 110px;
       object-fit: cover;
       object-position: top center;
       border-radius: 50%;
       border: 3px solid #4ade80;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.3);
       margin: 0 auto 12px;
       display: block;
     }
@@ -99,8 +94,7 @@
       font-weight: 700;
       padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 10px;
-      border: 1px solid rgba(74, 222, 128, 0.45);
+      margin-bottom: 8px;
     }
     .buet-pill {
       display: inline-block;
@@ -111,17 +105,16 @@
       padding: 3px 10px;
       border-radius: 999px;
       margin-bottom: 12px;
-      letter-spacing: 0.4px;
     }
     .hero h1 {
       margin: 0 0 10px;
-      font-size: 24px;
-      line-height: 1.32;
+      font-size: 23px;
+      line-height: 1.35;
       font-weight: 800;
     }
-    .hero-sub {
-      margin: 0 auto 22px;
-      max-width: 440px;
+    .hero p {
+      margin: 0 auto 20px;
+      max-width: 430px;
       font-size: 14.5px;
       color: #e2e8f0;
     }
@@ -129,7 +122,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
     }
     .btn-green {
       display: inline-block;
@@ -140,10 +133,7 @@
       border-radius: 8px;
       font-size: 15px;
       font-weight: 700;
-      border: none;
-      cursor: pointer;
     }
-    .btn-green:hover { background-color: #15803d; }
     .btn-outline {
       display: inline-block;
       background-color: rgba(255, 255, 255, 0.1);
@@ -155,56 +145,36 @@
       font-weight: 600;
       border: 1px solid rgba(255, 255, 255, 0.35);
     }
-    .btn-outline:hover { background-color: rgba(255, 255, 255, 0.18); }
     .section-title {
-      margin: 0 0 16px;
+      margin: 0 0 14px;
       text-align: center;
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 800;
       color: #0f172a;
     }
-    .features,
-    .extra-features,
-    .portfolio-list {
+    .features, .portfolio-list {
       display: flex;
       flex-direction: column;
       gap: 14px;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
-    .feature-card {
+    .feature-card, .portfolio-card, .contact-card, .social-box {
       background-color: #ffffff;
-      border-radius: 12px;
-      border-left: 4px solid #16a34a;
+      border-radius: 14px;
       padding: 18px 20px;
       box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+      border: 1px solid #e2e8f0;
     }
-    .feature-card.amber-border { border-left-color: #d97706; }
-    .feature-card.blue-border { border-left-color: #1d4ed8; }
-    .prod-tag {
-      display: inline-block;
-      background-color: #dcfce7;
-      color: #166534;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: 999px;
-      margin-bottom: 8px;
+    .feature-card {
+      border-left: 4px solid #16a34a;
     }
-    .prod-tag.amber-tag {
-      background-color: #fef3c7;
-      color: #92400e;
-    }
-    .prod-tag.blue-tag {
-      background-color: #eff6ff;
-      color: #1d4ed8;
-    }
-    .feature-card h3 {
+    .feature-card h3, .portfolio-card h3 {
       margin: 0 0 6px;
       font-size: 18px;
       font-weight: 700;
       color: #0f172a;
     }
-    .feature-card p {
+    .feature-card p, .portfolio-card p {
       margin: 0;
       font-size: 14px;
       color: #475569;
@@ -224,45 +194,401 @@
       padding: 4px 10px;
       border-radius: 999px;
     }
-    .extra-card {
-      background-color: #ffffff;
-      border-radius: 14px;
-      padding: 18px 20px;
-      border: 1px solid #e2e8f0;
-      border-top: 4px solid #16a34a;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    .contact-header {
+      text-align: center;
+      margin-bottom: 18px;
     }
-    .extra-card h3 {
+    .contact-header h2 {
       margin: 0 0 6px;
-      font-size: 17px;
-      font-weight: 700;
-      color: #0f172a;
+      font-size: 22px;
+      font-weight: 800;
     }
-    .extra-card p {
+    .contact-header p {
       margin: 0;
       font-size: 14px;
       color: #475569;
     }
-    .portfolio-card {
-      background-color: #ffffff;
-      border-radius: 14px;
-      padding: 20px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    .phone-box {
+      background-color: #f8fafc;
       border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 18px;
     }
-    .company-head {
+    .phone-list {
       display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .phone-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .phone-item {
+      flex: 1;
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 10px;
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      text-decoration: none;
+      color: #0f172a;
+      font-size: 14px;
+      font-weight: 700;
     }
-    .company-logo-box {
-      width: 48px;
-      height: 48px;
-      flex-shrink: 0;
-      display: flex;
+    .phone-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: #16a34a;
+    }
+    .wa-inline-btn {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      background-color: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      border-radius: 1
+      background-color: #16a34a;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 0 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    #contactForm {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .form-group label {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    #contactForm input, #contactForm select, #contactForm textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: inherit;
+    }
+    #contactForm textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+    #submitBtn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 8px;
+      background-color: #16a34a;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #statusEl {
+      margin: 4px 0 0;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .social-box {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .social-box h3 {
+      margin: 0 0 12px;
+      font-size: 16px;
+    }
+    .social-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .social-btn {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      background-color: #16a34a;
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+    .social-btn.fb-btn {
+      background-color: #1877f2;
+    }
+    .location-note {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #475569;
+      font-weight: 600;
+    }
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: #64748b;
+      padding-bottom: 16px;
+    }
+    .floating-wa {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background-color: #16a34a;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 11px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand-box">
+        <span class="logo-badge">B</span>
+        <a href="#top" class="brand">মোঃ শামসুল হুদা খান • BIONICS</a>
+      </div>
+      <nav>
+        <a href="#products">প্রোডাক্ট</a>
+        <a href="#company">প্রতিষ্ঠান</a>
+        <a href="#contact">যোগাযোগ</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <img src="FB_IMG_1797023780928.jpg" alt="মোঃ শামসুল হুদা খান" class="profile-photo">
+        <div><span class="role-badge">জোনাল সেলস ম্যানেজার • BIONICS Concrete Chemical</span></div>
+        <div><span class="buet-pill">★ BUET TESTED & ISO CERTIFIED ★</span></div>
+        <h1>BIONICS কনস্ট্রাকশন কেমিক্যাল, সিলার ও অ্যাডমিক্সচার সমাধান</h1>
+        <p>আধুনিক ভবন নির্মাণ, ওয়াটারপ্রুফিং, কংক্রিট শক্তিবৃদ্ধি এবং ডিলার ও প্রজেক্ট সাপ্লাইয়ের বিশ্বস্ত জোনাল সেলস সহায়তা।</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-green">ডিলারশিপ বা প্রোডাক্ট অর্ডার করুন</a>
+          <a href="#products" class="btn-outline">সব প্রোডাক্ট দেখুন</a>
+        </div>
+      </section>
+
+      <section id="products">
+        <h2 class="section-title">BIONICS প্রোডাক্ট রেঞ্জ</h2>
+        <div class="features">
+          <div class="feature-card">
+            <h3>POWER MIX-100</h3>
+            <p>High Range Water Reducer Superplasticizer — কংক্রিটের শক্তি বৃদ্ধি ও পানি সাশ্রয়ে কার্যকর।</p>
+          </div>
+
+          <div class="feature-card">
+            <h3>HYDRO MIX-WP</h3>
+            <p>Integral Water Proofer for Concrete and Mortar — ছাদ, বেজমেন্ট, ট্যাংক ও প্লাস্টারে ড্যাম্প প্রতিরোধক।</p>
+          </div>
+
+          <div class="feature-card">
+            <h3>SBR Latex</h3>
+            <p>পুরাতন ও নতুন কংক্রিটের শক্তিশালী বন্ডিং, মেরামত ও ওয়াটারপ্রুফিংয়ের জন্য ব্যবহৃত হয়।</p>
+          </div>
+
+          <div class="feature-card">
+            <h3>Water Sealer (ওয়াটার সিলার)</h3>
+            <p>দেয়াল ও ছাদের ড্যাম্প, লোনা ও স্যাঁতসেঁতে ভাব প্রতিরোধ করে। প্যাক: ৩.৬৪ লি. ও ১৮.২ লি.। ১ লিটার সিলারের সাথে ১ লিটার পানি (১:১) মিশিয়ে ব্যবহার করুন।</p>
+          </div>
+
+          <div class="feature-card">
+            <h3>Rust Remover Chemical</h3>
+            <p>রড, লোহা ও ধাতব যন্ত্রাংশের জমে থাকা মরিচা দ্রুত পরিষ্কার করে।</p>
+          </div>
+
+          <div class="feature-card">
+            <h3>Block Care ও Bentonite Powder</h3>
+            <p><strong>Block Care:</strong> ব্লক ও পেভমেন্ট টাইলস তৈরির অ্যাডমিক্সচার (প্রতি বস্তা সিমেন্টে ১০০–২০০ মিলি লিটার)।<br>
+            <strong>Bentonite Powder:</strong> পাইলিংয়ে মাটির ক্ষয় ও ধস রোধে কার্যকর (প্রতি ১০০ লিটার পানিতে ১–১.৫ কেজি)।</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="company">
+        <h2 class="section-title">প্রতিষ্ঠান ও সার্ভিস</h2>
+        <div class="portfolio-list">
+          <div class="portfolio-card">
+            <h3>BIONICS Concrete Chemical Co. Ltd.</h3>
+            <p>কর্পোরেট অফিস: ২৭/এ, রোড #৩, শ্যামলী, ঢাকা-১২০৭। ফ্যাক্টরি: কেরানীগঞ্জ, ঢাকা।</p>
+            <div class="chip-wrap">
+              <span class="chip">Roof & Basement Waterproofing</span>
+              <span class="chip">Epoxy & PU Flooring</span>
+              <span class="chip">Structural Repair</span>
+              <span class="chip">Core Cutting</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="contact-card">
+        <div class="contact-header">
+          <h2>যোগাযোগ ও অর্ডার করুন</h2>
+          <p>সরাসরি কল, WhatsApp বা ফর্মের মাধ্যমে বার্তা পাঠান।</p>
+        </div>
+
+        <div class="phone-box">
+          <div class="phone-list">
+            <div class="phone-row">
+              <a href="tel:01907095903" class="phone-item">
+                <span>০১৯০৭-০৯৫৯০৩</span>
+                <span class="phone-tag">হটলাইন / WhatsApp</span>
+              </a>
+              <a href="https://wa.me/8801907095903" target="_blank" rel="noopener noreferrer" class="wa-inline-btn">WhatsApp</a>
+            </div>
+            <a href="tel:01747793102" class="phone-item">
+              <span>০১৭৪৭-৭৯৩১০২</span>
+              <span class="phone-tag">পার্সোনাল কল</span>
+            </a>
+          </div>
+        </div>
+
+        <form id="contactForm" action="https://formspree.io/f/xqpbplrl" method="POST">
+          <div class="form-group">
+            <label for="name">আপনার নাম / প্রতিষ্ঠানের নাম</label>
+            <input type="text" id="name" name="name" placeholder="নাম বা প্রতিষ্ঠানের নাম লিখুন" required>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">মোবাইল নম্বর</label>
+            <input type="tel" id="phone" name="phone" placeholder="01XXXXXXXXX" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">ইমেইল (যদি থাকে)</label>
+            <input type="email" id="email" name="email" placeholder="example@mail.com">
+          </div>
+
+          <div class="form-group">
+            <label for="interest">কোন প্রোডাক্ট বা সার্ভিস প্রয়োজন?</label>
+            <select id="interest" name="interest">
+              <option value="POWER MIX-100">POWER MIX-100</option>
+              <option value="HYDRO MIX-WP">HYDRO MIX-WP</option>
+              <option value="SBR Latex">SBR Latex</option>
+              <option value="Water Sealer">Water Sealer</option>
+              <option value="Rust Remover Chemical">Rust Remover Chemical</option>
+              <option value="Block Care / Bentonite Powder">Block Care / Bentonite Powder</option>
+              <option value="ডিলারশিপ / পাইকারি অর্ডার">ডিলারশিপ / পাইকারি অর্ডার</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">বার্তা / চাহিদার বিবরণ</label>
+            <textarea id="message" name="message" placeholder="প্রোডাক্ট, পরিমাণ বা এলাকা লিখুন..." required></textarea>
+          </div>
+
+          <input type="hidden" name="Submission_time_bd" id="Submission_time_bd">
+
+          <button type="submit" id="submitBtn">বার্তা পাঠান</button>
+          <p id="statusEl" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="social-box">
+        <h3>অনলাইনে যুক্ত হোন</h3>
+        <div class="social-links">
+          <a href="https://www.facebook.com/tusharboy25/" target="_blank" rel="noopener noreferrer" class="social-btn fb-btn">Facebook</a>
+          <a href="https://wa.me/8801907095903" target="_blank" rel="noopener noreferrer" class="social-btn">WhatsApp</a>
+          <a href="https://www.bionicsbd.com" target="_blank" rel="noopener noreferrer" class="social-btn">Bionics Web</a>
+        </div>
+        <div class="location-note">📍 যশোর জোন, বাংলাদেশ (Asia/Dhaka)</div>
+      </section>
+    </main>
+
+    <footer>
+      © ২০২৬ মোঃ শামসুল হুদা খান • BIONICS Concrete Chemical Co. Ltd.
+    </footer>
+  </div>
+
+  <a href="https://wa.me/8801907095903" target="_blank" rel="noopener noreferrer" class="floating-wa">WhatsApp</a>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const form = document.getElementById("contactForm");
+      const timeInput = document.getElementById("Submission_time_bd");
+      const statusEl = document.getElementById("statusEl");
+      const submitBtn = document.getElementById("submitBtn");
+
+      function getBdTimestamp() {
+        const now = new Date();
+        const bdDate = new Date(now.getTime() + 6 * 60 * 60 * 1000);
+        const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        const dd = String(bdDate.getUTCDate()).padStart(2, "0");
+        const mmm = months[bdDate.getUTCMonth()];
+        const yyyy = bdDate.getUTCFullYear();
+        let hours = bdDate.getUTCHours();
+        const ampm = hours >= 12 ? "pm" : "am";
+        hours = hours % 12;
+        if (hours === 0) hours = 12;
+        const hh = String(hours).padStart(2, "0");
+        const mm = String(bdDate.getUTCMinutes()).padStart(2, "0");
+        const ss = String(bdDate.getUTCSeconds()).padStart(2, "0");
+        return `${dd} ${mmm} ${yyyy}, ${hh}:${mm}:${ss} ${ampm}`;
+      }
+
+      if (timeInput) {
+        timeInput.value = getBdTimestamp();
+      }
+
+      if (!form) return;
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const ts = getBdTimestamp();
+        if (timeInput) timeInput.value = ts;
+
+        const formData = new FormData(form);
+        formData.set("Submission_time_bd", ts);
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "পাঠানো হচ্ছে...";
+        }
+
+        try {
+          const response = await fetch(form.action, {
+            method: "POST",
+            body: formData,
+            headers: { Accept: "application/json" }
+          });
+
+          if (response.ok) {
+            if (statusEl) {
+              statusEl.style.color = "#15803d";
+              statusEl.textContent = "ধন্যবাদ! আপনার বার্তাটি সফলভাবে পাঠানো হয়েছে।";
+            }
+            form.reset();
+            if (timeInput) timeInput.value = getBdTimestamp();
+          } else {
+            if (statusEl) {
+              statusEl.style.color = "#dc2626";
+              statusEl.textContent = "বার্তা পাঠানো যায়নি, আবার চেষ্টা করুন।";
+            }
+          }
+        } catch (err) {
+          if (statusEl) {
+            statusEl.style.color = "#dc2626";
+            statusEl.textContent = "নেটওয়ার্ক সমস্যা হয়েছে। আবার চেষ্টা করুন।";
+          }
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "বার্তা পাঠান";
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
