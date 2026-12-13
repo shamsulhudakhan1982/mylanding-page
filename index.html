@@ -173,11 +173,46 @@
       background-color: #ffffff;
       border-radius: 12px;
       border-left: 4px solid #16a34a;
-      padding: 18px 20px;
+      padding: 16px 18px;
       box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
     }
     .feature-card.amber-border { border-left-color: #d97706; }
     .feature-card.blue-border { border-left-color: #1d4ed8; }
+    .prod-thumb-wrap {
+      width: 78px;
+      min-width: 78px;
+      height: 86px;
+      border-radius: 10px;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      overflow: hidden;
+      margin-top: 2px;
+    }
+    .prod-thumb-wrap.dual-thumb {
+      flex-direction: column;
+      gap: 4px;
+      height: 112px;
+    }
+    .prod-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .prod-thumb-wrap.dual-thumb .prod-thumb {
+      height: 48%;
+    }
+    .prod-content {
+      flex: 1;
+      min-width: 0;
+    }
     .prod-tag {
       display: inline-block;
       background-color: #dcfce7;
@@ -186,7 +221,7 @@
       font-weight: 700;
       padding: 2px 9px;
       border-radius: 999px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     .prod-tag.amber-tag {
       background-color: #fef3c7;
@@ -197,14 +232,14 @@
       color: #1d4ed8;
     }
     .feature-card h3 {
-      margin: 0 0 6px;
-      font-size: 18px;
+      margin: 0 0 5px;
+      font-size: 17px;
       font-weight: 700;
       color: #0f172a;
     }
     .feature-card p {
       margin: 0;
-      font-size: 14px;
+      font-size: 13.5px;
       color: #475569;
     }
     .chip-wrap {
@@ -633,48 +668,86 @@
         <h2 class="section-title">BIONICS প্রোডাক্ট রেঞ্জ</h2>
         <div class="features">
           <div class="feature-card">
-            <span class="prod-tag">Superplasticizer Admixture</span>
-            <h3>POWER MIX-100</h3>
-            <p>High Range Water Reducer Superplasticizer — কংক্রিটে পানির চাহিদা কমিয়ে শক্তি (High Strength) ও স্থায়িত্ব বৃদ্ধি করে। কলাম, বিম, ছাদ, পাইলিং ও আরসিসি ঢালাইয়ের জন্য আদর্শ (Master 110)।</p>
+            <div class="prod-thumb-wrap dual-thumb">
+              <img src="powermix-red.jpg" alt="POWER MIX-100" class="prod-thumb" onerror="this.style.display='none'">
+              <img src="powermix-yellow.jpg" alt="POWER MIX-100" class="prod-thumb" onerror="this.style.display='none'">
+            </div>
+            <div class="prod-content">
+              <span class="prod-tag">Superplasticizer Admixture</span>
+              <h3>POWER MIX-100</h3>
+              <p>High Range Water Reducer Superplasticizer — কংক্রিটে পানির চাহিদা কমিয়ে শক্তি (High Strength) ও স্থায়িত্ব বৃদ্ধি করে। কলাম, বিম, ছাদ, পাইলিং ও আরসিসি ঢালাইয়ের জন্য আদর্শ। (১, ২, ৫ ও ২০ কেজি)</p>
+            </div>
           </div>
 
           <div class="feature-card">
-            <span class="prod-tag">Superplasticizer Admixture</span>
-            <h3>Master 110</h3>
-            <p>High Range Water Reducer Superplasticizer — কংক্রিটে পানির চাহিদা কমিয়ে শক্তি (High Strength) ও স্থায়িত্ব বৃদ্ধি করে। কলাম, বিম, ছাদ, পাইলিং ও আরসিসি ঢালাইয়ের জন্য আদর্শ।</p>
+            <div class="prod-thumb-wrap">
+              <img src="master-110.jpg" alt="Master 110" class="prod-thumb" onerror="this.style.display='none'">
+            </div>
+            <div class="prod-content">
+              <span class="prod-tag">Superplasticizer Admixture</span>
+              <h3>Master 110</h3>
+              <p>High Strength & Waterproofing Admixture — কলাম, বিম, ছাদ, পাইলিং ও আরসিসি ঢালাইয়ের জন্য আদর্শ। (১, ২, ৫ ও ২০ কেজি)</p>
+            </div>
           </div>
 
           <div class="feature-card blue-border">
-            <span class="prod-tag blue-tag">Water Proofing Admixture</span>
-            <h3>HYDRO MIX-WP</h3>
-            <p>Integral Water Proofer for Concrete and Mortar — ছাদ, বেজমেন্ট, পানির ট্যাংক, বাথরুম ও প্লাস্টারে ড্যাম্প ও পানি চোয়ানো রোধ করে।</p>
+            <div class="prod-thumb-wrap">
+              <img src="water-sealer.jpg" alt="Water Sealer" class="prod-thumb" onerror="this.style.display='none'">
+            </div>
+            <div class="prod-content">
+              <span class="prod-tag blue-tag">Damp Proof Interior</span>
+              <h3>Water Sealer (ওয়াটার সিলার)</h3>
+              <p>ঘরের ভেতরের ও বাইরের দেয়াল এবং ছাদের জন্য উপযোগী। ক্ষুদ্র ছিদ্র বন্ধ করে অ্যালকালি, লোনা, ড্যাম্প ও স্যাঁতসেঁতে ভাব প্রতিরোধ করে এবং রঙের উজ্জ্বলতা ও মসৃণ ফিনিশিং বাড়ায়।<br>
+              <strong>প্যাক সাইজ:</strong> ৩.৬৪ লি. ও ১৮ লি.<br>
+              <strong>ব্যবহার:</strong> ১ লিটার ওয়াটার বেইসড সিলারের সাথে ১ লিটার পানি (১:১) মিশিয়ে ব্রাশ বা রোলারে ১ কোট দিন; পরবর্তী কোটের আগে ৬ ঘণ্টা শুকিয়ে নিন।</p>
+            </div>
+          </div>
+
+          <div class="feature-card blue-border">
+            <div class="prod-thumb-wrap">
+              <img src="weather-coat.jpg" alt="Weather Coat" class="prod-thumb" onerror="this.style.display='none'">
+            </div>
+            <div class="prod-content">
+              <span class="prod-tag blue-tag">Exterior Sealer</span>
+              <h3>Weather Coat (ওয়েদার কোট)</h3>
+              <p>বাইরের দেয়ালকে বৃষ্টি, রোদ, ড্যাম্প ও আবহাওয়াজনিত ক্ষয় থেকে সুরক্ষা দেয় এবং দীর্ঘস্থায়ী রঙ ও ফিনিশিং নিশ্চিত করে।</p>
+            </div>
           </div>
 
           <div class="feature-card">
-            <span class="prod-tag">Bonding & Waterproofing</span>
-            <h3>SBR Latex</h3>
-            <p>পুরাতন ও নতুন কংক্রিটের শক্তিশালী বন্ডিং, ফাটল মেরামত, ওয়াটারপ্রুফিং এবং মর্টার ও প্লাস্টারের গুণগত মান বৃদ্ধিতে কার্যকর।</p>
+            <div class="prod-thumb-wrap">
+              <img src="sbr-latex.jpg" alt="SBR Latex" class="prod-thumb" onerror="this.style.display='none'">
+            </div>
+            <div class="prod-content">
+              <span class="prod-tag">Bonding Admixture</span>
+              <h3>SBR Latex</h3>
+              <p>পুরাতন ও নতুন কংক্রিটের শক্তিশালী বন্ডিং, ফাটল মেরামত, ওয়াটারপ্রুফিং এবং মর্টার ও প্লাস্টারের গুণগত মান বৃদ্ধিতে কার্যকর। (১, ২, ৫ ও ২০ কেজি)</p>
+            </div>
           </div>
 
           <div class="feature-card blue-border">
-            <span class="prod-tag blue-tag">Damp Proof Interior</span>
-            <h3>Water Sealer (ওয়াটার সিলার)</h3>
-            <p>ঘরের ভেতরের ও বাইরের দেয়াল এবং ছাদের জন্য উপযোগী। ক্ষুদ্র ছিদ্র বন্ধ করে অ্যালকালি, লোনা, ড্যাম্প ও স্যাঁতসেঁতে ভাব প্রতিরোধ করে এবং রঙের উজ্জ্বলতা ও মসৃণ ফিনিশিং বাড়ায়।<br>
-            <strong>প্যাক সাইজ:</strong> ৩.৬৪ লি. ও ১৮.২ লি.<br>
-            <strong>ব্যবহার:</strong> ১ লিটার ওয়াটার বেইসড সিলারের সাথে ১ লিটার পানি (১:১) মিশিয়ে ব্রাশ বা রোলারে ১ কোট দিন; পরবর্তী কোটের আগে ৬ ঘণ্টা শুকিয়ে নিন। (Lead Free ও ISO সার্টিফায়েড)</p>
+            <div class="prod-content">
+              <span class="prod-tag blue-tag">Water Proofing Admixture</span>
+              <h3>HYDRO MIX-WP</h3>
+              <p>Integral Water Proofer for Concrete and Mortar — ছাদ, বেজমেন্ট, পানির ট্যাংক, বাথরুম ও প্লাস্টারে ড্যাম্প ও পানি চোয়ানো রোধ করে।</p>
+            </div>
           </div>
 
           <div class="feature-card amber-border">
-            <span class="prod-tag amber-tag">Metal & Rebar Care</span>
-            <h3>Rust Remover Chemical</h3>
-            <p>নির্মাণ কাজের রড, লোহা ও ধাতব যন্ত্রাংশের জমে থাকা মরিচা দ্রুত পরিষ্কার করে কংক্রিটের সাথে রডের মজবুত গ্রিপ নিশ্চিত করে।</p>
+            <div class="prod-content">
+              <span class="prod-tag amber-tag">Metal & Rebar Care</span>
+              <h3>Rust Remover Chemical</h3>
+              <p>নির্মাণ কাজের রড, লোহা ও ধাতব যন্ত্রাংশের জমে থাকা মরিচা দ্রুত পরিষ্কার করে কংক্রিটের সাথে রডের মজবুত গ্রিপ নিশ্চিত করে।</p>
+            </div>
           </div>
 
           <div class="feature-card amber-border">
-            <span class="prod-tag amber-tag">Block Admixture & Piling</span>
-            <h3>Block Care ও Bentonite Powder</h3>
-            <p><strong>Block Care:</strong> ব্লক ও পেভমেন্ট টাইলস তৈরির উচ্চমানের পানি হ্রাসকারী সুপার প্লাস্টিসাইজিং অ্যাডমিক্সচার—উচ্চ গতিতে দ্রুত তৈরি ও মসৃণ সারফেস ফিনিশিংয়ে কার্যকর। (প্রতি বস্তা সিমেন্টে ১০০–২০০ মিলি লিটার)<br>
-            <strong>Bentonite Powder:</strong> পাইলিং করার সময় মাটির ক্ষয় ও মাটি ধসে পাড় ভেঙে পড়া রোধ করে পাইলিং মজবুত রাখে। (প্রতি ১০০ লিটার পানিতে ১ থেকে ১.৫ কেজি)</p>
+            <div class="prod-content">
+              <span class="prod-tag amber-tag">Block Admixture & Piling</span>
+              <h3>Block Care ও Bentonite Powder</h3>
+              <p><strong>Block Care:</strong> ব্লক ও পেভমেন্ট টাইলস তৈরির উচ্চমানের পানি হ্রাসকারী সুপার প্লাস্টিসাইজিং অ্যাডমিক্সচার—উচ্চ গতিতে দ্রুত তৈরি ও মসৃণ সারফেস ফিনিশিংয়ে কার্যকর। (প্রতি বস্তা সিমেন্টে ১০০–২০০ মিলি লিটার)<br>
+              <strong>Bentonite Powder:</strong> পাইলিং করার সময় মাটির ক্ষয় ও মাটি ধসে পাড় ভেঙে পড়া রোধ করে পাইলিং মজবুত রাখে। (প্রতি ১০০ লিটার পানিতে ১ থেকে ১.৫ কেজি)</p>
+            </div>
           </div>
         </div>
       </section>
