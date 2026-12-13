@@ -408,7 +408,6 @@
       text-align: center;
     }
 
-    /* সফল বার্তা পেজ ভিউ */
     #successPage {
       display: none;
       background-color: #ffffff;
@@ -433,6 +432,34 @@
       justify-content: center;
       border: 2px solid #22c55e;
     }
+    .ref-badge {
+      display: inline-block;
+      background-color: #f0fdf4;
+      color: #166534;
+      border: 1px dashed #16a34a;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .success-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 320px;
+      margin: 0 auto 18px;
+    }
+    .call-now-btn {
+      display: inline-block;
+      background-color: #0f172a;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 14.5px;
+      font-weight: 700;
+    }
     #successPage h2 {
       margin: 0 0 10px;
       font-size: 24px;
@@ -440,7 +467,7 @@
       color: #0f172a;
     }
     #successPage p {
-      margin: 0 auto 22px;
+      margin: 0 auto 18px;
       max-width: 420px;
       font-size: 14.5px;
       color: #475569;
@@ -450,9 +477,9 @@
       background-color: #16a34a;
       color: #ffffff;
       text-decoration: none;
-      padding: 13px 24px;
+      padding: 12px 22px;
       border-radius: 10px;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
       border: none;
       cursor: pointer;
@@ -566,8 +593,13 @@
     <section id="successPage" aria-live="polite">
       <div class="success-icon">✓</div>
       <h2>বার্তা সফলভাবে পাঠানো হয়েছে!</h2>
-      <p>ধন্যবাদ! আপনার বার্তা ও চাহিদার বিবরণ আমরা পেয়েছি। জোনাল সেলস টিম থেকে দ্রুত আপনার সাথে যোগাযোগ করা হবে।</p>
-      <button type="button" id="backHomeBtn" class="back-home-btn">আপনি আবার হোম পেজে ফিরে যান</button>
+      <div id="generatedRefBox" class="ref-badge">রেফারেন্স নম্বর: BIO-0000</div>
+      <p>ধন্যবাদ! আপনার বার্তা ও চাহিদার বিবরণ আমরা পেয়েছি। দ্রুত যোগাযোগের জন্য নিচে কল বা WhatsApp করুন:</p>
+      <div class="success-actions">
+        <a href="tel:01907095903" class="call-now-btn">📞 এখনই কল করুন (০১৯০৭-০৯৫৯০৩)</a>
+        <a id="successWaLink" href="https://wa.me/8801907095903" target="_blank" rel="noopener noreferrer" class="btn-green">💬 WhatsApp-এ রেফারেন্সসহ মেসেজ দিন</a>
+      </div>
+      <button type="button" id="backHomeBtn" class="back-home-btn">হোম পেজে ফিরে যান</button>
     </section>
 
     <main id="top">
@@ -754,6 +786,7 @@
             <textarea id="message" name="message" placeholder="প্রোডাক্টের নাম, পরিমাণ বা আপনার এলাকার নাম লিখুন..." required></textarea>
           </div>
 
+          <input type="hidden" name="Reference_Number" id="Reference_Number">
           <input type="hidden" name="Submission_time_bd" id="Submission_time_bd">
 
           <button type="submit" id="submitBtn">বার্তা পাঠান</button>
@@ -793,20 +826,27 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", function () {
+      // আপনার Render সার্ভিসের লিংকটি এখানে বসান (শেষে / দেবেন না)
+      const BACKEND_BASE_URL = "https://YOUR-SERVICE-NAME.onrender.com";
+
       const form = document.getElementById("contactForm");
+      const refInput = document.getElementById("Reference_Number");
       const timeInput = document.getElementById("Submission_time_bd");
       const statusEl = document.getElementById("statusEl");
       const submitBtn = document.getElementById("submitBtn");
       const mainEl = document.getElementById("top");
       const successPage = document.getElementById("successPage");
+      const generatedRefBox = document.getElementById("generatedRefBox");
+      const successWaLink = document.getElementById("successWaLink");
       const backHomeBtn = document.getElementById("backHomeBtn");
       const headerHomeLink = document.getElementById("headerHomeLink");
 
-      function getBdTimestamp() {
+      function getBdParts() {
         const now = new Date();
         const bdDate = new Date(now.getTime() + 6 * 60 * 60 * 1000);
         const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
         const dd = String(bdDate.getUTCDate()).padStart(2, "0");
+        const mmNum = String(bdDate.getUTCMonth() + 1).padStart(2, "0");
         const mmm = months[bdDate.getUTCMonth()];
         const yyyy = bdDate.getUTCFullYear();
         let hours = bdDate.getUTCHours();
@@ -816,10 +856,27 @@
         const hh = String(hours).padStart(2, "0");
         const mm = String(bdDate.getUTCMinutes()).padStart(2, "0");
         const ss = String(bdDate.getUTCSeconds()).padStart(2, "0");
-        return `${dd} ${mmm} ${yyyy}, ${hh}:${mm}:${ss} ${ampm}`;
+        return {
+          ymd: `${yyyy}${mmNum}${dd}`,
+          timestamp: `${dd} ${mmm} ${yyyy}, ${hh}:${mm}:${ss} ${ampm}`
+        };
       }
 
-      function showSuccessView() {
+      function generateReferenceNumber(ymd) {
+        const rand = Math.floor(1000 + Math.random() * 9000);
+        return `BIO-${ymd}-${rand}`;
+      }
+
+      function showSuccessView(refCode, customerName, interestText) {
+        if (generatedRefBox) {
+          generatedRefBox.textContent = `রেফারেন্স নম্বর: ${refCode}`;
+        }
+        if (successWaLink) {
+          const waText = encodeURIComponent(
+            `আসসালামু আলাইকুম, আমি ${customerName || "একজন গ্রাহক"}। রেফারেন্স নম্বর: ${refCode} (${interestText || "BIONICS প্রোডাক্ট"}) বিষয়ে কথা বলতে চাই।`
+          );
+          successWaLink.href = `https://wa.me/8801907095903?text=${waText}`;
+        }
         if (mainEl) mainEl.style.display = "none";
         if (successPage) successPage.style.display = "block";
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -844,19 +901,26 @@
         });
       }
 
-      if (timeInput) {
-        timeInput.value = getBdTimestamp();
-      }
+      const initialParts = getBdParts();
+      if (timeInput) timeInput.value = initialParts.timestamp;
+      if (refInput) refInput.value = generateReferenceNumber(initialParts.ymd);
 
       if (!form) return;
 
       form.addEventListener("submit", async function (e) {
         e.preventDefault();
-        const ts = getBdTimestamp();
-        if (timeInput) timeInput.value = ts;
+        const parts = getBdParts();
+        const refCode = generateReferenceNumber(parts.ymd);
+        const customerName = document.getElementById("name")?.value.trim() || "";
+        const customerPhone = document.getElementById("phone")?.value.trim() || "";
+        const interestText = document.getElementById("interest")?.value || "";
+
+        if (timeInput) timeInput.value = parts.timestamp;
+        if (refInput) refInput.value = refCode;
 
         const formData = new FormData(form);
-        formData.set("Submission_time_bd", ts);
+        formData.set("Reference_Number", refCode);
+        formData.set("Submission_time_bd", parts.timestamp);
 
         if (submitBtn) {
           submitBtn.disabled = true;
@@ -871,9 +935,29 @@
           });
 
           if (response.ok) {
+            if (!BACKEND_BASE_URL.includes("YOUR-SERVICE-NAME")) {
+              try {
+                await fetch(`${BACKEND_BASE_URL}/api/lead-call`, {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    name: customerName,
+                    phone: customerPhone,
+                    interest: interestText,
+                    Reference_Number: refCode,
+                    Submission_time_bd: parts.timestamp
+                  })
+                });
+              } catch (backendErr) {
+                console.error("Backend notify error:", backendErr);
+              }
+            }
+
             form.reset();
-            if (timeInput) timeInput.value = getBdTimestamp();
-            showSuccessView();
+            const nextParts = getBdParts();
+            if (timeInput) timeInput.value = nextParts.timestamp;
+            if (refInput) refInput.value = generateReferenceNumber(nextParts.ymd);
+            showSuccessView(refCode, customerName, interestText);
           } else {
             if (statusEl) {
               statusEl.style.color = "#dc2626";
