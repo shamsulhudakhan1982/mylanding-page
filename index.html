@@ -479,4 +479,229 @@
       text-decoration: none;
       padding: 12px 22px;
       border-radius: 10px;
-      font-size: 14.
+      font-size: 14.5px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+    .back-home-btn:hover { background-color: #15803d; }
+
+    .social-box {
+      background-color: #ffffff;
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+      margin-bottom: 18px;
+    }
+    .social-box h3 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .social-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      background-color: #0f172a;
+      padding: 9px 14px;
+      border-radius: 8px;
+    }
+    .social-btn:hover { opacity: 0.92; }
+    .social-btn.fb-btn { background-color: #1877f2; }
+    .social-btn.tg-btn { background-color: #0284c7; }
+    .social-btn.wa-btn { background-color: #16a34a; }
+    .social-btn.web-btn { background-color: #0f5132; }
+    .location-note {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 13px;
+      font-weight: 600;
+      color: #475569;
+    }
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: #64748b;
+      padding: 4px 0 16px;
+      line-height: 1.7;
+    }
+    footer a {
+      color: #16a34a;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .floating-wa {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background-color: #25d366;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.28);
+      border: 2px solid #ffffff;
+      z-index: 9999;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .floating-wa:hover { background-color: #16a34a; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="#top" class="brand-wrap" id="headerHomeLink">
+        <svg class="bionics-logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="BIONICS লোগো">
+          <circle cx="50" cy="50" r="46" fill="#0f5132" stroke="#22c55e" stroke-width="5"/>
+          <circle cx="50" cy="50" r="38" fill="none" stroke="#86efac" stroke-width="2" stroke-dasharray="4 3"/>
+          <path d="M43 26 H57 V38 L72 67 C74 71 71 76 66 76 H34 C29 76 26 71 28 67 L43 38 Z" fill="#ffffff" stroke="#16a34a" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M35 61 H65 L68 68 C69 70 67 72 65 72 H35 C33 72 31 70 32 68 Z" fill="#22c55e"/>
+          <circle cx="46" cy="66" r="2.5" fill="#ffffff"/>
+          <circle cx="55" cy="64" r="2" fill="#ffffff"/>
+          <circle cx="51" cy="69" r="1.8" fill="#ffffff"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand">মোঃ শামসুল হুদা খান</span>
+          <span class="brand-sub">BIONICS Concrete Chemical</span>
+        </span>
+      </a>
+      <nav>
+        <a href="#products">প্রোডাক্ট</a>
+        <a href="#services">সার্ভিস</a>
+        <a href="#company">প্রতিষ্ঠান</a>
+        <a href="#contact">যোগাযোগ</a>
+      </nav>
+    </header>
+
+    <section id="successPage" aria-live="polite">
+      <div class="success-icon">✓</div>
+      <h2>বার্তা সফলভাবে পাঠানো হয়েছে!</h2>
+      <div id="generatedRefBox" class="ref-badge">রেফারেন্স নম্বর: BIO-0000</div>
+      <p>ধন্যবাদ! আপনার বার্তা ও চাহিদার বিবরণ আমরা পেয়েছি। দ্রুত যোগাযোগের জন্য নিচে কল বা WhatsApp করুন:</p>
+      <div class="success-actions">
+        <a href="tel:01907095903" class="call-now-btn">📞 এখনই কল করুন (০১৯০৭-০৯৫৯০৩)</a>
+        <a id="successWaLink" href="https://wa.me/8801907095903" target="_blank" rel="noopener noreferrer" class="btn-green">💬 WhatsApp-এ রেফারেন্সসহ মেসেজ দিন</a>
+      </div>
+      <button type="button" id="backHomeBtn" class="back-home-btn">হোম পেজে ফিরে যান</button>
+    </section>
+
+    <main id="top">
+      <section class="hero">
+        <img src="FB_IMG_1797023780928.jpg" alt="মোঃ শামসুল হুদা খান" class="profile-photo">
+        <div><span class="role-badge">জোনাল সেলস ম্যানেজার • BIONICS Concrete Chemical</span></div>
+        <div><span class="buet-pill">★ BUET TESTED & ISO CERTIFIED QUALITY ★</span></div>
+        <h1>BIONICS কনস্ট্রাকশন কেমিক্যাল, সিলার ও অ্যাডমিক্সচার সমাধান</h1>
+        <p class="hero-sub">আধুনিক ভবন নির্মাণ, ওয়াটারপ্রুফিং, কংক্রিট শক্তিবৃদ্ধি এবং ডিলার ও প্রজেক্ট সাপ্লাইয়ের বিশ্বস্ত জোনাল সেলস ও কারিগরি সহায়তা।</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-green">ডিলারশিপ বা প্রোডাক্ট অর্ডার করুন</a>
+          <a href="#products" class="btn-outline">সব প্রোডাক্ট দেখুন</a>
+        </div>
+      </section>
+
+      <section id="products">
+        <h2 class="section-title">BIONICS প্রোডাক্ট রেঞ্জ</h2>
+        <div class="features">
+          <div class="feature-card">
+            <span class="prod-tag">Superplasticizer Admixture</span>
+            <h3>POWER MIX-100</h3>
+            <p>High Range Water Reducer Superplasticizer — কংক্রিটে পানির চাহিদা কমিয়ে শক্তি (High Strength) ও স্থায়িত্ব বৃদ্ধি করে। কলাম, বিম, ছাদ, পাইলিং ও আরসিসি ঢালাইয়ের জন্য আদর্শ।</p>
+          </div>
+
+          <div class="feature-card blue-border">
+            <span class="prod-tag blue-tag">Water Proofing Admixture</span>
+            <h3>HYDRO MIX-WP</h3>
+            <p>Integral Water Proofer for Concrete and Mortar — ছাদ, বেজমেন্ট, পানির ট্যাংক, বাথরুম ও প্লাস্টারে ড্যাম্প ও পানি চোয়ানো রোধ করে।</p>
+          </div>
+
+          <div class="feature-card">
+            <span class="prod-tag">Bonding & Waterproofing</span>
+            <h3>SBR Latex</h3>
+            <p>পুরাতন ও নতুন কংক্রিটের শক্তিশালী বন্ডিং, ফাটল মেরামত, ওয়াটারপ্রুফিং এবং মর্টার ও প্লাস্টারের গুণগত মান বৃদ্ধিতে কার্যকর।</p>
+          </div>
+
+          <div class="feature-card blue-border">
+            <span class="prod-tag blue-tag">Damp Proof Interior</span>
+            <h3>Water Sealer (ওয়াটার সিলার)</h3>
+            <p>ঘরের ভেতরের ও বাইরের দেয়াল এবং ছাদের জন্য উপযোগী। ক্ষুদ্র ছিদ্র বন্ধ করে অ্যালকালি, লোনা, ড্যাম্প ও স্যাঁতসেঁতে ভাব প্রতিরোধ করে এবং রঙের উজ্জ্বলতা ও মসৃণ ফিনিশিং বাড়ায়।<br>
+            <strong>প্যাক সাইজ:</strong> ৩.৬৪ লি. ও ১৮.২ লি.<br>
+            <strong>ব্যবহার:</strong> ১ লিটার ওয়াটার বেইসড সিলারের সাথে ১ লিটার পানি (১:১) মিশিয়ে ব্রাশ বা রোলারে ১ কোট দিন; পরবর্তী কোটের আগে ৬ ঘণ্টা শুকিয়ে নিন। (Lead Free ও ISO সার্টিফায়েড)</p>
+          </div>
+
+          <div class="feature-card amber-border">
+            <span class="prod-tag amber-tag">Metal & Rebar Care</span>
+            <h3>Rust Remover Chemical</h3>
+            <p>নির্মাণ কাজের রড, লোহা ও ধাতব যন্ত্রাংশের জমে থাকা মরিচা দ্রুত পরিষ্কার করে কংক্রিটের সাথে রডের মজবুত গ্রিপ নিশ্চিত করে।</p>
+          </div>
+
+          <div class="feature-card amber-border">
+            <span class="prod-tag amber-tag">Block Admixture & Piling</span>
+            <h3>Block Care ও Bentonite Powder</h3>
+            <p><strong>Block Care:</strong> ব্লক ও পেভমেন্ট টাইলস তৈরির উচ্চমানের পানি হ্রাসকারী সুপার প্লাস্টিসাইজিং অ্যাডমিক্সচার—উচ্চ গতিতে দ্রুত তৈরি ও মসৃণ সারফেস ফিনিশিংয়ে কার্যকর। (প্রতি বস্তা সিমেন্টে ১০০–২০০ মিলি লিটার)<br>
+            <strong>Bentonite Powder:</strong> পাইলিং করার সময় মাটির ক্ষয় ও মাটি ধসে পাড় ভেঙে পড়া রোধ করে পাইলিং মজবুত রাখে। (প্রতি ১০০ লিটার পানিতে ১ থেকে ১.৫ কেজি)</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="services">
+        <h2 class="section-title">প্রজেক্ট ও টেকনিক্যাল সার্ভিস</h2>
+        <div class="extra-features">
+          <div class="extra-card">
+            <h3>কনস্ট্রাকশন ও ওয়াটারপ্রুফিং সলিউশন</h3>
+            <p>যেকোনো ছোট-বড় বিল্ডিং, ইন্ডাস্ট্রিয়াল ফ্লোর ও অবকাঠামোর জন্য আমাদের বিশেষায়িত সেবা ও প্রোডাক্টসমূহ:</p>
+            <div class="chip-wrap">
+              <span class="chip">Concrete Admixture</span>
+              <span class="chip">Water Proofing Admixture</span>
+              <span class="chip">Roof Water & Heat Proofing</span>
+              <span class="chip">Damp Proofing Solution</span>
+              <span class="chip">Crack & Structural Repair</span>
+              <span class="chip">Basement Water Proofing</span>
+              <span class="chip">Epoxy Floor Solution</span>
+              <span class="chip">PU Flooring</span>
+              <span class="chip">Fair Face Plaster</span>
+              <span class="chip">Retrofitting & Anchoring</span>
+              <span class="chip">Scanning & Core Cutting</span>
+            </div>
+          </div>
+
+          <div class="extra-card">
+            <h3>ডিলার, হার্ডওয়্যার ও ঠিকাদার সাপোর্ট</h3>
+            <p>জোনাল সেলস ম্যানেজার হিসেবে সরাসরি ডিলার নিয়োগ, সাইট ভিজিট, সঠিক ডোজ ও ব্যবহারবিধি পরামর্শ এবং দ্রুত পণ্য সরবরাহ নিশ্চিত করা হয়।</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="company">
+        <h2 class="section-title">প্রতিষ্ঠান ও জোনাল প্রোফাইল</h2>
+        <div class="portfolio-list">
+          <div class="portfolio-card">
+            <span class="portfolio-badge">জোনাল সেলস ম্যানেজার</span>
+            <h3>মোঃ শামসুল হুদা খান</h3>
+            <p>নির্ধারিত জোনে <strong>BIONICS Concrete Chemical Company Ltd.</strong>-এর সকল কনস্ট্রাকশন কেমিক্যাল, সিলার ও অ্যাডমিক্সচার পণ্যের সেলস, ডিলার নেটওয়ার্ক উন্নয়ন এবং প্রজেক্ট সাপ্লাই পরিচালনা।</p>
+            <a href="#contact" class="portfolio-link">ডিলারশিপ বা প্রজেক্টের জন্য কথা বলুন →</a>
+          </div>
+
+          <div class="portfolio-card">
+            <div class="company-head">
+              <div class="company-logo-box">
+                <svg class="bionics-logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="BIONICS লোগো">
+                  <circle cx="50" cy="50" r="46" fill="#0f5132" stroke="#22c55e" stroke-width="5"/>
+                  <circle cx="50" cy="50" r="38" fill="none" stroke="#86efac" stroke-width="2" stroke-dasharray="4 3"/>
+                  <path d="M43 26 H57 V38 L72 67 C74 71 71 76 66 76 H34 C29 76 26 71 28 67 L43 38 Z" fill="#ffffff" stroke="#16a34a" stroke-width="3" stroke-linejoin="round"/>
+                  <path d="M35 61 H65 L68
